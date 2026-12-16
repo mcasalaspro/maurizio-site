@@ -120,9 +120,35 @@ a:hover { color: var(--creme); }
 .abertura { display: flex; flex-wrap: wrap; gap: 64px; align-items: center; padding-top: 64px; padding-bottom: 72px; }
 .abertura__texto { flex: 1 1 560px; min-width: 0; }
 .abertura__texto .titulo-marca { max-width: 680px; }
-.abertura__foto { flex: 1 1 340px; max-width: 420px; position: relative; margin: 0 auto; }
-.abertura__sol { position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%; background: var(--terracota); right: -14%; top: -10%; }
-.abertura__foto img { position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; }
+.abertura__foto { flex: 1 1 360px; max-width: 440px; position: relative; margin: 0 auto -72px; align-self: flex-end; }
+/* Luz dourada atrás do retrato, como a luz que vem de trás na foto */
+.abertura__luz {
+  position: absolute; left: -30%; right: -30%; top: -14%; height: 92%;
+  background: radial-gradient(closest-side, rgba(232,176,75,.42), rgba(213,116,74,.20) 48%, rgba(213,116,74,.06) 72%, transparent);
+  pointer-events: none;
+}
+/* Colinas de papel recortado, as mesmas das capas dos ebooks */
+.abertura__colinas {
+  position: absolute; left: -18%; width: 136%; bottom: 0; height: 50%;
+  -webkit-mask-image: radial-gradient(ellipse 50% 90% at 50% 20%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 90% at 50% 20%, #000 55%, transparent 100%);
+  pointer-events: none;
+}
+/* Pontos de luz, como os vaga-lumes das capas */
+.abertura__vagalumes i {
+  position: absolute; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--dourado); box-shadow: 0 0 10px 2px rgba(232,176,75,.6); opacity: .8;
+}
+.abertura__vagalumes i:nth-child(1) { left: 4%;  top: 46%; }
+.abertura__vagalumes i:nth-child(2) { left: 12%; top: 30%; width: 3px; height: 3px; opacity: .6; }
+.abertura__vagalumes i:nth-child(3) { right: 2%; top: 38%; }
+.abertura__vagalumes i:nth-child(4) { right: 10%; top: 22%; width: 3px; height: 3px; opacity: .5; }
+.abertura__vagalumes i:nth-child(5) { left: 0;   top: 62%; width: 4px; height: 4px; opacity: .6; }
+.abertura__foto img {
+  position: relative; z-index: 1; display: block; width: 100%; height: auto;
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+}
 
 .formacao { padding-bottom: 88px; }
 .formacao p {

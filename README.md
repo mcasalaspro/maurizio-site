@@ -40,7 +40,7 @@ As páginas dos ebooks são:
 
 | O quê | Onde |
 | --- | --- |
-| **Sua foto** (vertical, 4:5) | Substitua `assets/img/maurizio.jpg` por um arquivo com o mesmo nome |
+| **Sua foto** (já colocada) | Para trocar: `assets/img/maurizio-recorte.webp` é a da abertura (fundo transparente), `assets/img/maurizio-retrato.webp` a redonda das páginas dos ebooks e `assets/img/maurizio.jpg` a usada pelo Google |
 | **Preços e links de compra** | Só em `assets/js/config.js`. Cada produto tem `preco` e `link`; troque o `"#"` pelo link do checkout. O preço e o link mudam juntos na página principal, na página do ebook e na estante "Outros guias" das demais páginas. Enquanto o link for `"#"`, o botão não faz nada |
 | **Link da Amazon do jogo** | Está `https://amzn.to/3TUBsKi` em `config.js`. Confirme se é o certo |
 | **Imagens do Instagram** | Substitua `assets/img/instagram/post-1.jpg` a `post-6.jpg` por prints dos seus posts (4:5) |

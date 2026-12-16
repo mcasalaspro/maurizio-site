@@ -1076,6 +1076,17 @@ section { padding: clamp(64px, 9vw, 112px) 0; }
   color: var(--amber);
   margin: 8px 0 0;
 }
+.author-photo {
+  display: block;
+  width: 132px;
+  height: 132px;
+  margin-top: 14px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center bottom;
+  background: rgba(var(--accent-rgb), .28);
+  border: 2px solid var(--amber);
+}
 @media (min-width: 800px) {
   .author-card { grid-template-columns: 180px 1fr; align-items: center; }
 }

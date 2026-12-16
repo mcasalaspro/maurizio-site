@@ -28,7 +28,7 @@ Preços e links ficam todos em `assets/js/config.js`. Trocou ali, muda em todas 
 
 ## 2. Conteúdo das páginas
 
-- [ ] **Sua foto.** Troque `assets/img/maurizio.jpg` (vertical, 4:5). Nas páginas dos ebooks, a seção "Quem escreve" mostra as iniciais "MC"; com a foto pronta, dá para colocá-la ali também.
+- [x] **Sua foto.** Já está na abertura do site e na seção "Quem escreve" das páginas dos ebooks.
 - [ ] **Depoimentos dos ebooks.** As 6 páginas têm a seção "Quem já leu" com o texto `[depoimento real aqui]`. Use só depoimentos reais, com autorização. Enquanto não houver, posso esconder a seção.
 - [ ] **Prints do Instagram.** Troque `assets/img/instagram/post-1.jpg` a `post-6.jpg`.
 - [ ] **"Como funciona" da terapia** (página principal). O passo 2 diz que você entra em contato pelo WhatsApp. Ajustar quando o fluxo de qualificação estiver definido.
