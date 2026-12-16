@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.mauriziocasalaspro.com.br/sitemap.xml
