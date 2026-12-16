@@ -77,7 +77,7 @@ a:hover { color: var(--creme); }
   color: var(--dourado);
 }
 .secao--creme .rotulo { color: var(--apoio); }
-.lead { margin: 24px 0 0; font-size: 21px; line-height: 1.6; color: var(--creme); max-width: 34em; }
+.lead { margin: 24px 0 0; font-size: 21px; line-height: 1.6; color: var(--creme); max-width: 34em;  text-wrap: pretty; }
 .texto { margin: 20px 0 0; font-size: 19px; line-height: 1.65; color: var(--linha); max-width: 32em; }
 .secao--creme .texto { color: var(--apoio); }
 .subtitulo { margin: 16px 0 0; font-size: 22px; font-style: italic; line-height: 1.45; }
@@ -339,6 +339,11 @@ a:hover { color: var(--creme); }
 
 @media (max-width: 960px) {
   .ebooks { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+}
+
+@media (min-width: 1000px) {
+  .abertura { gap: 48px; }
+  .abertura__foto { flex-basis: 470px; max-width: 520px; margin-right: -24px; }
 }
 
 /* ---------- Celular ---------- */
