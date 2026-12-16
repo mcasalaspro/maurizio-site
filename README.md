@@ -10,14 +10,20 @@ O que ainda falta preencher está listado em `PENDENCIAS.md`.
 
 ```
 index.html                  página principal
+educando-alem-do-diagnostico/  página do livro físico
+jogo-dos-habitos/           página do Jogo dos Hábitos (com os vídeos na pasta video/)
 ebooks/<nome>/index.html    página de cada ebook (6 páginas)
 ebooks/<nome>/img/          capa, páginas do PDF, ilustrações e imagem de compartilhamento
 assets/js/config.js         PREÇOS e LINKS DE COMPRA de tudo + endereço do formulário
 assets/css/style.css        visual da página principal
-assets/css/ebook.css        visual das páginas dos ebooks (uma paleta por ebook)
+assets/css/ebook.css        visual das páginas do livro e dos ebooks (uma paleta por produto)
+assets/css/jogo.css         visual da página do Jogo dos Hábitos
+assets/css/nav.css          menu do site nas páginas de produto
 assets/css/fonts.css        fontes, servidas pelo próprio site (pasta assets/fonts)
 assets/js/main.js           página principal: preços, carrossel e formulário
-assets/js/ebook.js          páginas dos ebooks: preços, galeria, acordeões e animações
+assets/js/ebook.js          páginas de produto: preços, galeria, acordeões e animações
+assets/js/nav.js            menu do site (botão "Menu" no celular e lista de ebooks)
+assets/js/videos.js         vídeos do jogo (o primeiro toca sem som quando aparece na tela)
 assets/img/                 capa do livro, foto, depoimentos e imagens do Instagram
 apps-script/Codigo.gs       código que grava na planilha e manda o e-mail
 publicar-no-github.bat      envia o site para o GitHub (Windows)
@@ -25,7 +31,7 @@ robots.txt, sitemap.xml     para o Google
 PENDENCIAS.md               o que falta preencher
 ```
 
-As páginas dos ebooks são:
+As páginas de produto são:
 
 | Ebook | Endereço |
 | --- | --- |
@@ -35,6 +41,10 @@ As páginas dos ebooks são:
 | Guia de Estilos Parentais | `ebooks/guia-de-estilos-parentais/` |
 | Como ensinar hábitos e virtudes para crianças | `ebooks/habitos-e-virtudes/` |
 | Casal em Sintonia | `ebooks/casal-em-sintonia/` |
+| Educando Além do Diagnóstico (livro) | `educando-alem-do-diagnostico/` |
+| Jogo dos Hábitos | `jogo-dos-habitos/` |
+
+Todas têm o mesmo menu no topo (Livro, Ebooks, Jogo dos Hábitos, Terapia e Depoimentos).
 
 ## 1. Antes de publicar: o que trocar
 

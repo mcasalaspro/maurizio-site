@@ -10,7 +10,7 @@ Preços e links ficam todos em `assets/js/config.js`. Trocou ali, muda em todas 
 
   | Produto (chave em `config.js`) | Onde aparece |
   | --- | --- |
-  | `educando-alem-do-diagnostico` | página principal, seção Livro |
+  | `educando-alem-do-diagnostico` | página principal (seção Livro) + página do livro |
   | `menos-tela-mais-familia` | página principal + página do ebook + estante das outras páginas |
   | `controle-e-autocontrole` | idem |
   | `o-primeiro-celular` | idem |
@@ -18,15 +18,21 @@ Preços e links ficam todos em `assets/js/config.js`. Trocou ali, muda em todas 
   | `habitos-e-virtudes` | idem |
   | `casal-em-sintonia` | idem |
   | `combo-ebooks` | página principal + faixa "Combo" no fim de cada página de ebook |
-  | `jogo-dos-habitos-mercado-livre` | página principal, seção Jogo |
+  | `jogo-dos-habitos-mercado-livre` | página principal (seção Jogo) + página do jogo; link do seu anúncio |
 
 - [ ] **Preços finais.** Os atuais são exemplos: livro R$ 79,90, cada ebook R$ 29,90, combo R$ 99,90.
 - [ ] **Preço do combo, agora com 6 ebooks.** Separados, os 6 somam R$ 179,40 (essa soma é calculada sozinha a partir dos preços). Decidir se o combo continua R$ 99,90.
 - [ ] **Link da Amazon do Jogo dos Hábitos.** Está `https://amzn.to/3TUBsKi`; confirmar se é o certo.
+- [ ] **Preços do jogo.** A página do jogo mostra R$ 55,00 no Mercado Livre (seu anúncio) e R$ 86,90 na Editora Literare, os preços vistos em dezembro de 2026, e o link da Literare é `loja.literarebooks.com.br/infanto-juvenil/jogo-dos-habitos`. Confirmar os três em `config.js`; se não quiser mostrar preço, deixe `preco: ""`.
 - [ ] **Plataforma de checkout.** As perguntas "Como eu recebo o ebook?" dizem que o arquivo chega depois do pagamento confirmado. Conferir se a plataforma escolhida funciona assim. Se ela oferecer garantia ou reembolso, dá para acrescentar uma frase na oferta.
 - [ ] **Preço no Google (opcional).** Quando os preços forem definitivos, dá para incluir `offers` (preço e link) nos dados estruturados de cada página, para o Google mostrar o preço na busca.
 
 ## 2. Conteúdo das páginas
+
+- [ ] **Dados do livro físico.** A página do livro não traz número de páginas, editora, ano, formato nem ISBN, porque não estão no material. Com esses dados, entram na oferta e no Google.
+- [ ] **Depoimentos do livro.** A página do livro também tem o espaço "Quem já leu" com `[depoimento real aqui]`.
+- [ ] **Depoimentos do jogo (opcional).** A página do jogo não tem seção de depoimentos. Se houver avaliações reais (por exemplo, do Mercado Livre), dá para incluir.
+- [ ] **Site antigo do jogo.** O `jogodoshabitos.com.br` continua no ar. Decidir se ele passa a levar para a página nova (`/jogo-dos-habitos/`).
 
 - [x] **Sua foto.** Já está na abertura do site e na seção "Quem escreve" das páginas dos ebooks.
 - [ ] **Depoimentos dos ebooks.** As 6 páginas têm a seção "Quem já leu" com o texto `[depoimento real aqui]`. Use só depoimentos reais, com autorização. Enquanto não houver, posso esconder a seção.

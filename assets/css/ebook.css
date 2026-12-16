@@ -32,6 +32,35 @@
   --footer: #070403;
 }
 
+[data-tema="livro"] {
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --night: #0d2135;
+  --night-rgb: 13, 33, 53;
+  --ink: #12263a;
+  --ink-rgb: 18, 38, 58;
+  --ink-soft: #3f5468;
+  --cream: #f6f1e7;
+  --paper: #ebe4d6;
+  --white: #fffdf8;
+  --amber: #e9b64a;
+  --amber-rgb: 233, 182, 74;
+  --cream-text: #f3ead8;
+  --cream-dim: #c9d2dc;
+  --accent: #e3a12f;
+  --accent-rgb: 227, 161, 47;
+  --accent-ink: #7a540a;
+  --link-hover: #5c3f06;
+  --line: #ddd3c2;
+  --btn-text: #1a1206;
+  --btn-hover: #f0b548;
+  --device: #0a1a2a;
+  --cam: #1d3550;
+  --final-top: #1b3d5c;
+  --final-mid: #0c1e30;
+  --offer-bg: #12263a;
+  --footer: #07131f;
+}
+
 [data-tema="estilos"] {
   --night: #021b1d;
   --night-rgb: 2, 27, 29;
@@ -1280,7 +1309,17 @@ section { padding: clamp(64px, 9vw, 112px) 0; }
 
 /* ---------- Acréscimos do site do Maurizio ---------- */
 
-/* Topo do hero: nome do guia e volta ao site */
+/* Menu do site (estrutura em nav.css), nas cores de cada ebook */
+body .site-nav {
+  --nav-bg: var(--night);
+  --nav-fg: var(--cream-text);
+  --nav-dim: var(--cream-dim);
+  --nav-accent: var(--amber);
+  --nav-panel: var(--device);
+  --nav-line: rgba(255, 255, 255, 0.12);
+}
+
+/* Topo do hero: nome do guia */
 .hero-top {
   display: flex;
   flex-wrap: wrap;
@@ -1317,6 +1356,7 @@ section { padding: clamp(64px, 9vw, 112px) 0; }
 }
 @media (min-width: 720px) { .shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .shelf { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { [data-tema="livro"] .shelf { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px 14px; } }
 .shelf-item { display: flex; flex-direction: column; }
 .shelf-item a.shelf-cover { display: block; border-radius: 8px; overflow: hidden; box-shadow: 0 14px 30px rgba(var(--ink-rgb), 0.18); }
 .shelf-item img { width: 100%; aspect-ratio: 875 / 1240; object-fit: cover; }
@@ -1357,3 +1397,89 @@ section { padding: clamp(64px, 9vw, 112px) 0; }
 .footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: 16px 0 10px; }
 .footer-nav a { color: var(--cream-text); font-size: 14px; }
 .footer-nav a:hover { color: var(--amber); }
+
+
+/* ---------- Página do livro físico (Educando Além do Diagnóstico) ---------- */
+[data-tema="livro"] h1,
+[data-tema="livro"] h2 { font-weight: 600; letter-spacing: -0.01em; }
+[data-tema="livro"] h3 { font-weight: 600; }
+[data-tema="livro"] .hero h1 { text-transform: uppercase; letter-spacing: 0; }
+[data-tema="livro"] .hero h1 span { color: #d2b866; }
+[data-tema="livro"] .epi blockquote p { font-weight: 500; }
+
+/* Feixe de luz da capa atrás do livro */
+.stack-livro { width: min(100%, 360px); }
+.feixe {
+  position: absolute;
+  z-index: 0;
+  left: -30%;
+  right: -60%;
+  top: -40%;
+  bottom: -30%;
+  background: linear-gradient(118deg,
+    transparent 0 38%,
+    rgba(227, 161, 47, 0.10) 44%,
+    rgba(240, 181, 72, 0.55) 52%,
+    rgba(246, 196, 92, 0.75) 57%,
+    rgba(227, 161, 47, 0.35) 64%,
+    transparent 74%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+.tablet.livro-obj {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+.tablet.livro-obj img {
+  border-radius: 0;
+  filter: drop-shadow(0 28px 40px rgba(0, 0, 0, 0.5));
+}
+.device .tablet.livro-obj img { filter: drop-shadow(0 22px 30px rgba(var(--ink-rgb), 0.35)); }
+[data-tema="livro"] .offer-visual img {
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.45));
+}
+[data-tema="livro"] .rotator img { object-fit: cover; }
+
+/* Sumário: as 60 dicas e os 8 casos */
+.sumario { background: var(--cream); }
+.sumario-grid {
+  display: grid;
+  gap: 18px;
+  margin-top: 32px;
+}
+@media (min-width: 760px) {
+  .sumario-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  .sumario-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.sumario-parte {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 24px 22px 22px;
+}
+.sumario-parte h3 { margin: 0; font-size: 1.25rem; }
+.sumario-nota {
+  margin: 4px 0 14px;
+  font-family: var(--kicker);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+.sumario-parte ol {
+  margin: 0;
+  padding-left: 1.6em;
+  display: grid;
+  gap: 6px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.sumario-parte li::marker { color: var(--accent-ink); font-weight: 600; }

@@ -21,6 +21,7 @@
   <link rel="preload" href="../../assets/fonts/montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="img/capa.webp" as="image">
   <link rel="stylesheet" href="../../assets/css/fonts.css">
+  <link rel="stylesheet" href="../../assets/css/nav.css">
   <link rel="stylesheet" href="../../assets/css/ebook.css">
   <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
@@ -134,6 +135,31 @@
 <body data-tema="controle" data-produto="controle-e-autocontrole">
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
 
+  <header class="site-nav" data-nav>
+    <div class="site-nav-in">
+      <a class="site-nav-brand" href="../../index.html">Maurizio Casalaspro</a>
+      <button class="site-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-menu"><i aria-hidden="true"></i> Menu</button>
+      <nav class="site-nav-menu" id="site-nav-menu" aria-label="Site">
+        <a href="../../educando-alem-do-diagnostico/index.html">Livro</a>
+        <details class="nav-drop atual">
+          <summary>Ebooks</summary>
+          <div class="nav-drop-panel">
+            <a href="../../ebooks/menos-tela-mais-familia/index.html">Menos tela, mais família</a>
+            <a href="../../ebooks/controle-e-autocontrole/index.html" aria-current="page">Controle e Autocontrole</a>
+            <a href="../../ebooks/o-primeiro-celular/index.html">O Primeiro Celular</a>
+            <a href="../../ebooks/guia-de-estilos-parentais/index.html">Guia de Estilos Parentais</a>
+            <a href="../../ebooks/habitos-e-virtudes/index.html">Como ensinar hábitos e virtudes para crianças</a>
+            <a href="../../ebooks/casal-em-sintonia/index.html">Casal em Sintonia</a>
+            <a class="nav-drop-all" href="../../index.html#ebooks">Todos os ebooks e o combo</a>
+          </div>
+        </details>
+        <a href="../../jogo-dos-habitos/index.html">Jogo dos Hábitos</a>
+        <a href="../../index.html#terapia">Terapia</a>
+        <a href="../../index.html#depoimentos">Depoimentos</a>
+      </nav>
+    </div>
+  </header>
+
   <div class="aviso">
     <div class="wrap">
       <p>Já disponível: <strong>Controle e Autocontrole</strong> por <span class="js-price">R$ XX</span>, entrega digital</p>
@@ -141,14 +167,10 @@
     </div>
   </div>
 
-  <header class="hero" id="topo">
+  <section class="hero" id="topo">
     <div class="wrap">
       <div class="hero-top">
         <a class="brand" href="#topo"><i></i> Controle e Autocontrole</a>
-        <nav class="hero-nav" aria-label="Site">
-          <a href="../../index.html#ebooks">Todos os guias</a>
-          <a href="../../index.html">Maurizio Casalaspro</a>
-        </nav>
       </div>
       <div class="hero-grid">
         <div class="hero-copy">
@@ -178,7 +200,7 @@
         </div>
       </div>
     </div>
-  </header>
+  </section>
 
   <main id="conteudo">
     <section class="epi" aria-label="Citação">
@@ -568,7 +590,6 @@
         </div>
       </div>
     </section>
-
     <section class="autor" id="autor">
       <div class="wrap">
         <article class="author-card rv">
@@ -667,8 +688,8 @@
           </div>
         </div>
         <p class="links-row rv">
-          <a href="../../index.html#livro">Livro físico: Educando Além do Diagnóstico</a>
-          <a href="https://www.jogodoshabitos.com.br" rel="noopener" target="_blank">Jogo dos Hábitos</a>
+          <a href="../../educando-alem-do-diagnostico/index.html">Livro físico: Educando Além do Diagnóstico</a>
+          <a href="../../jogo-dos-habitos/index.html">Jogo dos Hábitos</a>
           <a href="../../index.html#terapia">Terapia online</a>
         </p>
       </div>
@@ -741,8 +762,10 @@
     <div class="wrap">
       <p class="wordmark">Controle e Autocontrole</p>
       <p>Um guia prático de Maurizio Casalaspro</p>
-      <nav class="footer-nav" aria-label="Outros guias">
+      <nav class="footer-nav" aria-label="Outras páginas">
         <a href="../../index.html">Site de Maurizio Casalaspro</a>
+        <a href="../../educando-alem-do-diagnostico/index.html">Educando Além do Diagnóstico</a>
+        <a href="../../jogo-dos-habitos/index.html">Jogo dos Hábitos</a>
         <a href="../menos-tela-mais-familia/index.html">Menos tela, mais família</a>
         <a href="../guia-de-estilos-parentais/index.html">Guia de Estilos Parentais</a>
         <a href="../habitos-e-virtudes/index.html">Como ensinar hábitos e virtudes para crianças</a>
@@ -773,5 +796,6 @@
 
   <script src="../../assets/js/config.js"></script>
   <script src="../../assets/js/ebook.js"></script>
+  <script src="../../assets/js/nav.js"></script>
 </body>
 </html>

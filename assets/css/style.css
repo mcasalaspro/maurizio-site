@@ -162,22 +162,9 @@ a:hover { color: var(--creme); }
 .coluna-texto { flex: 1 1 460px; min-width: 0; }
 
 /* ---------- Livro em 3D ---------- */
-.livro { flex: 0 1 380px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; padding-top: 16px; }
-.livro__cena { perspective: 1400px; }
-.livro__corpo { position: relative; width: 300px; height: 461px; transform-style: preserve-3d; transform: rotateY(-24deg); }
-.livro__verso { position: absolute; inset: 0; background: #14212E; border-radius: 2px 6px 6px 2px; transform: translateZ(-18px); }
-.livro__paginas {
-  position: absolute; top: 4px; left: 0; width: 36px; height: 453px;
-  transform: translateX(279px) rotateY(90deg);
-  background: repeating-linear-gradient(90deg, #FBF7EF 0 2px, #E3D9C6 2px 3px);
-}
-.livro__capa { position: absolute; inset: 0; transform: translateZ(18px); border-radius: 2px 6px 6px 2px; overflow: hidden; }
-.livro__capa img { width: 100%; height: 100%; object-fit: cover; }
-.livro__capa::after {
-  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 24px;
-  background: linear-gradient(90deg, rgba(255,255,255,.16), rgba(0,0,0,.38) 30%, rgba(255,255,255,.12) 58%, rgba(0,0,0,0));
-}
-.livro__sombra { width: 290px; height: 28px; margin-top: -4px; border-radius: 50%; background: rgba(42,31,24,.5); filter: blur(12px); }
+.livro { flex: 0 1 340px; margin: 0 auto; display: block; padding-top: 8px; }
+.livro__3d { width: 100%; max-width: 320px; margin: 0 auto; filter: drop-shadow(0 26px 30px rgba(42,31,24,.35)); transition: transform .25s ease; }
+.livro:hover .livro__3d { transform: translateY(-4px); }
 
 /* ---------- Ebooks ---------- */
 .cabecalho-secao { display: flex; flex-wrap: wrap; gap: 16px 48px; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; }
@@ -366,7 +353,7 @@ a:hover { color: var(--creme); }
   .insta { margin-top: 64px; }
 }
 @media (max-width: 400px) {
-  .livro__cena { transform: scale(.86); transform-origin: top center; margin-bottom: -60px; }
+  .livro__3d { max-width: 260px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
