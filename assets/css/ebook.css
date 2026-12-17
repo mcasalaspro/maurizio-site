@@ -1483,3 +1483,66 @@ body .site-nav {
   color: var(--ink);
 }
 .sumario-parte li::marker { color: var(--accent-ink); font-weight: 600; }
+/* Livro: fotos do mockup, imagens das Ordens e da família à mesa */
+.livro-foto { position: relative; z-index: 1; }
+.livro-foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.5);
+}
+.offer-visual--foto { padding: 0; }
+@media (max-width: 859px) { .offer-visual--foto { min-height: 0; } }
+.offer-visual--foto picture { display: contents; }
+.offer-visual--foto img,
+[data-tema="livro"] .offer-visual--foto img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 43% 50%;
+  border-radius: 0;
+  box-shadow: none;
+  filter: none;
+}
+@media (min-width: 860px) {
+  .offer-visual--foto img,
+  [data-tema="livro"] .offer-visual--foto img { aspect-ratio: auto; position: absolute; inset: 0; }
+  .offer-visual--foto { position: relative; }
+}
+.pillar { overflow: hidden; }
+.pillar-img {
+  display: block;
+  width: calc(100% + 36px);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin: -22px -18px 16px;
+}
+.pillar-img + .letter { margin-top: -40px; position: relative; box-shadow: 0 0 0 4px var(--white); }
+.benef-topo {
+  position: relative;
+  border-radius: var(--r);
+  overflow: hidden;
+  background: #0d2135;
+}
+.benef-img { display: block; width: 100%; height: auto; }
+.benef-titulo { padding: 22px 20px 24px; }
+.benef-titulo .kicker { color: #E8B04B; }
+.benef-titulo h2 { color: #fbe6c8; margin: 0; }
+@media (min-width: 760px) {
+  .benef-titulo {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 46%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 0 0 clamp(24px, 4vw, 56px);
+  }
+  .benef-img { aspect-ratio: 2 / 1; object-fit: cover; object-position: 100% 100%; }
+}

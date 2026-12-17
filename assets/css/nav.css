@@ -162,3 +162,48 @@ html { scroll-padding-top: 76px; }
   .site-nav-toggle i::before,
   .site-nav-toggle i::after { transition: none; }
 }
+
+/* Tarja "Em breve" (assets/js/em-breve.js): produtos com emBreve: true no config.js.
+   Capa grande: fita na diagonal, no canto. Capa pequena (--faixa): faixa reta embaixo,
+   para não cobrir o título. */
+.tem-tarja { position: relative; overflow: hidden; }
+.tarja-capa { display: block; position: relative; overflow: hidden; border-radius: inherit; }
+.tarja-capa img { display: block; }
+.tarja-em-breve {
+  position: absolute;
+  z-index: 2;
+  top: 1.9em;
+  right: -3em;
+  width: 12em;
+  padding: 0.6em 0;
+  transform: rotate(45deg);
+  background: #D5744A;
+  color: #fff;
+  font: 700 11px/1 "Montserrat", system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+.tarja-em-breve--faixa {
+  top: auto;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: auto;
+  padding: 0.7em 0;
+  transform: none;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.3);
+}
+.btn-em-breve { cursor: default; pointer-events: none; opacity: 0.6; }
+.hero-visual .tarja-capa { border-radius: 8px; }
+.hero-visual .tarja-em-breve { font-size: 14px; }
+.offer-visual .tarja-capa { width: min(300px, 78%); border-radius: 6px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25); }
+.offer-visual .tarja-capa img { width: 100%; box-shadow: none; }
+.offer-visual .tarja-em-breve--faixa { font-size: 12px; }
+.shelf-cover .tarja-em-breve--faixa { font-size: 11px; }
+.obra .tarja-capa { width: 84px; border-radius: 6px; }
+.obra .tarja-em-breve--faixa { font-size: 8px; padding: 0.55em 0; letter-spacing: 0.1em; }
