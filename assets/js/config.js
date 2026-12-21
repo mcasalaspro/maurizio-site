@@ -19,7 +19,6 @@ window.SITE_CONFIG = {
     "o-primeiro-celular":           { preco: "R$ 29,90", link: "#", emBreve: true },
     "combo-ebooks":                 { preco: "R$ 99,90", link: "#" },
     "jogo-dos-habitos-amazon":      { preco: "", link: "https://amzn.to/3TUBsKi" },
-    "jogo-dos-habitos-mercado-livre": { preco: "R$ 55,00", link: "#" },
     "jogo-dos-habitos-literare":    { preco: "R$ 86,90", link: "https://loja.literarebooks.com.br/infanto-juvenil/jogo-dos-habitos" }
   }
 };
