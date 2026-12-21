@@ -79,6 +79,22 @@
 </script>
 </head>
 <body>
+<!-- MANUTENCAO: INICIO. Para liberar o site completo, apague daqui até "MANUTENCAO: FIM". -->
+<style>
+  body > *:not(#manutencao) { display: none !important; }
+  #manutencao { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 48px 24px; }
+  #manutencao p { max-width: 34em; margin: 24px 0 0; color: var(--linha); }
+  #manutencao .marca { margin: 0 0 32px; font-family: var(--sans); font-weight: 700; color: var(--dourado); }
+  #manutencao .ir-jogo { display: inline-block; margin-top: 32px; padding: 16px 28px; border-radius: 10px; background: var(--dourado); color: #000; font-family: var(--sans); font-weight: 700; text-decoration: none; }
+  #manutencao .ir-jogo:hover { background: var(--dourado-claro); }
+</style>
+<section id="manutencao">
+  <p class="marca">Maurizio Casalaspro</p>
+  <h1 class="titulo">Site em manutenção</h1>
+  <p>O site novo está sendo preparado e volta em breve. Enquanto isso, conheça o Jogo dos Hábitos, um jogo de cartas para famílias com crianças de 2 a 8 anos.</p>
+  <a class="ir-jogo" href="jogo-dos-habitos/">Conhecer o Jogo dos Hábitos</a>
+</section>
+<!-- MANUTENCAO: FIM -->
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="topo">
