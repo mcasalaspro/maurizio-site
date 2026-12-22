@@ -93,6 +93,8 @@
   <h1 class="titulo">Site em manutenção</h1>
   <p>O site novo está sendo preparado e volta em breve. Enquanto isso, conheça o Jogo dos Hábitos, um jogo de cartas para famílias com crianças de 2 a 8 anos.</p>
   <a class="ir-jogo" href="jogo-dos-habitos/">Conhecer o Jogo dos Hábitos</a>
+  <!-- Só aparece depois que a planilha estiver pronta para receber os pedidos de terapia. -->
+  <p id="ir-terapia" hidden>Procura atendimento? <a href="terapia/" style="color:var(--dourado)">Quero fazer terapia</a></p>
 </section>
 <!-- MANUTENCAO: FIM -->
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -288,7 +290,7 @@
       <div class="terapia__intro">
         <h2 class="titulo titulo--menor">Terapia a partir da sua história de vida</h2>
         <p class="texto">A Filosofia Clínica olha para a forma singular como cada pessoa pensa, sente e se relaciona. Por isso não aplico receitas prontas: o caminho é construído com você, em sessões online para adultos e famílias.</p>
-        <div class="botoes"><a class="btn btn--ouro" href="#contato">Pedir contato</a></div>
+        <div class="botoes"><a class="btn btn--ouro" href="terapia/">Quero fazer terapia</a></div>
       </div>
       <dl class="areas">
         <div><dt>Sessões individuais e familiares</dt><dd>Para desafios emocionais, familiares e profissionais.</dd></div>
@@ -299,8 +301,8 @@
       <div class="passos">
         <h3>Como funciona</h3>
         <ol>
-          <li><span class="passos__num">1</span><div><strong>Você deixa seus dados</strong><p>Nome, telefone e o que você procura, no formulário do fim da página.</p></div></li>
-          <li><span class="passos__num">2</span><div><strong>Eu entro em contato</strong><p>Pelo WhatsApp, para combinar a sessão online.</p></div></li>
+          <li><span class="passos__num">1</span><div><strong>Você deixa seus dados</strong><p>São 7 perguntas rápidas sobre você e o que procura. <a class="link-simples" href="terapia/">Responder agora</a></p></div></li>
+          <li><span class="passos__num">2</span><div><strong>Escolhemos o horário</strong><p>Você marca a sessão online no fim do formulário, e eu falo com você pelo WhatsApp.</p></div></li>
           <li><span class="passos__num">3</span><div><strong>Começamos o atendimento</strong><p>Sessão por vídeo e um plano pensado para a sua história.</p></div></li>
         </ol>
       </div>
@@ -456,6 +458,12 @@
 </footer>
 
 <script src="assets/js/config.js"></script>
+<script>
+  fetch(SITE_CONFIG.formulariosEndpoint + "?status=1").then(function (r) { return r.json(); }).then(function (r) {
+    var link = document.getElementById("ir-terapia");
+    if (link && r.formularios.indexOf("terapia") >= 0) link.hidden = false;
+  }).catch(function () {});
+</script>
 <script src="assets/js/main.js"></script>
 <script src="assets/js/em-breve.js"></script>
 </body>

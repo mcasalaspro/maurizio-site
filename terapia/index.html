@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terapia online com Maurizio Casalaspro | Maurizio Casalaspro</title>
+<meta name="description" content="Conte em poucos minutos o que você procura e escolha o horário da sua sessão de terapia online.">
+<link rel="canonical" href="https://www.mauriziocasalaspro.com.br/terapia/">
+<meta name="theme-color" content="#0d2135">
+<meta property="og:title" content="Terapia online com Maurizio Casalaspro">
+<meta property="og:description" content="Conte em poucos minutos o que você procura e escolha o horário da sua sessão de terapia online.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://www.mauriziocasalaspro.com.br/terapia/">
+<meta property="og:image" content="https://www.mauriziocasalaspro.com.br/assets/img/compartilhar.jpg">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/formulario.css">
+</head>
+<body>
+<main id="app">
+<header class="side"><div class="txt">
+<div class="top"><h1>Vamos conversar?</h1></div>
+<div class="intro"><p>Antes de agendar, quero conhecer um pouco você. São <b>7 perguntas rápidas</b>, e só eu vejo as respostas.</p><p class="ass"><b>Maurizio Casalaspro</b><br>Filosofia Clínica Integral</p></div></div>
+<div class="art">
+<!-- Imagens provisórias, do livro. As definitivas entram em terapia/img/. -->
+<img src="../educando-alem-do-diagnostico/img/arte/ordem-afetiva.webp" style="object-position:50% 45%" alt="Duas pessoas conversando, uma olhando para a outra, sob uma luz dourada.">
+<img src="../educando-alem-do-diagnostico/img/arte/ordem-espiritual.webp" style="object-position:40% 72%" alt="Duas pessoas caminhando em direção à luz.">
+</div>
+</header>
+<div class="pane">
+<form id="f" novalidate>
+<div class="bar" aria-hidden="true" style="grid-template-columns:repeat(3,1fr)"><i></i><i></i><i></i></div>
+<p class="st" id="passo">Passo 1 de 3</p>
+<section><h2 tabindex="-1">Sobre você</h2>
+<div class="bl"><label class="q" for="nome">Como você se chama?</label><input class="tx" id="nome" maxlength="120" autocomplete="name"></div>
+<div class="bl"><label class="q" for="fone">Qual é o seu WhatsApp? <span class="req">(obrigatório)</span></label><small>Com DDD. É por ele que vou falar com você.</small><input class="tx" id="fone" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" placeholder="(11) 90000-0000"></div>
+<fieldset><legend>Para quem é o atendimento?</legend><div class="op"><label><input type="radio" name="para" id="para-0" value="Para mim"><span>Para mim</span></label><label><input type="radio" name="para" id="para-1" value="Para o casal"><span>Para o casal</span></label><label><input type="radio" name="para" id="para-2" value="Para meu filho ou filha"><span>Para meu filho ou filha</span></label></div></fieldset>
+<div class="bl" id="qidade" hidden><label class="q" for="idade">Qual é a idade?</label><input class="tx" id="idade" maxlength="40" style="max-width:220px"><small style="margin:10px 0 0">No atendimento de crianças, faço um relatório para os pais após cada sessão.</small></div>
+</section>
+<section hidden><h2 tabindex="-1">O que você procura</h2>
+<fieldset><legend>Quais temas têm a ver com o seu momento?</legend><small>Marque todos que quiser.</small><div class="op"><label><input type="checkbox" name="tema" id="tema-0" value="Uso de telas e tecnologia"><span>Uso de telas e tecnologia</span></label><label><input type="checkbox" name="tema" id="tema-1" value="AHSD, TEA ou TDAH"><span>AHSD, TEA ou TDAH</span></label><label><input type="checkbox" name="tema" id="tema-2" value="Educação dos filhos"><span>Educação dos filhos</span></label><label><input type="checkbox" name="tema" id="tema-3" value="Relacionamento ou casamento"><span>Relacionamento ou casamento</span></label><label><input type="checkbox" name="tema" id="tema-4" value="Trabalho e carreira"><span>Trabalho e carreira</span></label><label><input type="checkbox" name="tema" id="tema-5" value="Autoconhecimento"><span>Autoconhecimento</span></label><label><input type="checkbox" name="tema" id="tema-6" value="Controle da ansiedade"><span>Controle da ansiedade</span></label></div></fieldset>
+<div class="bl"><label class="q" for="objetivo" id="lobj">O que trouxe você até aqui, e o que gostaria que mudasse?</label><small>Pode ser em poucas palavras.</small><textarea id="objetivo" maxlength="3000"></textarea></div>
+<div class="nota crise" id="crise" role="alert" hidden></div>
+<fieldset><legend id="ltrat">Faz ou já fez algum tratamento psiquiátrico ou neurológico?</legend><div class="op"><label><input type="radio" name="tratamento" id="tratamento-0" value="Sim"><span>Sim</span></label><label><input type="radio" name="tratamento" id="tratamento-1" value="Não"><span>Não</span></label><label><input type="radio" name="tratamento" id="tratamento-2" value="Prefiro não dizer"><span>Prefiro não dizer</span></label></div></fieldset>
+<div class="bl" id="qtrat" hidden><label class="q" for="tratdet">Há quanto tempo e com qual profissional?</label><small>O nome do profissional é opcional.</small><input class="tx" id="tratdet" maxlength="300"></div>
+</section>
+<section hidden><h2 tabindex="-1">Como vamos trabalhar</h2>
+<fieldset><legend>Qual formato faz mais sentido para você?</legend><div class="op col"><label><input type="radio" name="plano" id="plano-0" value="Sessão avulsa"><span>Sessão avulsa<em>1 sessão</em></span></label><label><input type="radio" name="plano" id="plano-1" value="Plano de Terapia"><span>Plano de Terapia<em>12 sessões</em></span></label><label><input type="radio" name="plano" id="plano-2" value="Plano personalizado"><span>Plano personalizado</span></label><label><input type="radio" name="plano" id="plano-3" value="Ainda não sei"><span>Ainda não sei</span></label></div>
+<label class="ck"><input type="checkbox" id="pagamento"><span>Quero conversar sobre condições de pagamento.</span></label></fieldset>
+<div class="nota"><p>As sessões são por vídeo, duram cerca de 1 hora e incluem contato por WhatsApp para dúvidas ou emergências. O Plano de Terapia também dá acesso aos cursos da plataforma Tutora.</p><p>Se você começar com uma sessão avulsa e depois optar pelo Plano de Terapia, o valor dela será convertido em uma sessão sem custo.</p></div>
+<fieldset><legend>Dois combinados <span class="req">(obrigatório)</span></legend>
+<ul class="lista"><li>A sessão só é confirmada após o pagamento.</li><li>Cancelamentos ou remarcações precisam de pelo menos 24 horas de antecedência.</li></ul><div class="op"><label><input type="radio" name="termos" id="termos-0" value="Estou de acordo"><span>Estou de acordo</span></label><label><input type="radio" name="termos" id="termos-1" value="Não estou de acordo"><span>Não estou de acordo</span></label></div></fieldset>
+<div class="bl" id="qmotivo" hidden><label class="q" for="motivo">O que você gostaria de combinar de outro jeito?</label><textarea id="motivo" maxlength="600" style="min-height:84px"></textarea></div>
+<fieldset><legend>As sessões podem ser gravadas? <span class="req">(obrigatório)</span></legend><small style="margin-top:0">Só para meu uso interno, para análise e planejamento. As gravações são confidenciais e não serão compartilhadas com terceiros nem terão uso público, didático ou comercial. Se preferir que não, tudo bem.</small><div class="op"><label><input type="radio" name="gravacao" id="gravacao-0" value="Sim, autorizo"><span>Sim, autorizo</span></label><label><input type="radio" name="gravacao" id="gravacao-1" value="Prefiro que não"><span>Prefiro que não</span></label></div></fieldset>
+<label class="ck" style="margin-bottom:22px"><input type="checkbox" id="aceite"><span>Tenho 18 anos ou mais e autorizo Maurizio Casalaspro a guardar e usar estas respostas, inclusive as de saúde, para entrar em contato e preparar o atendimento.</span></label>
+</section>
+<div class="mel" aria-hidden="true"><label>Não preencha <input id="site" tabindex="-1" autocomplete="off"></label></div>
+<div class="nav"><button id="vai">Continuar</button><button type="button" id="volta" hidden>Voltar</button></div>
+<p id="erro" role="alert" hidden></p>
+<p class="ajuda">Tem menos de 18 anos? Peça a um responsável para preencher. Se precisar de ajuda agora: CVV <a href="tel:188">188</a>, SAMU <a href="tel:192">192</a>, Polícia <a href="tel:190">190</a>.</p>
+</form>
+<div id="fim" hidden><h2 tabindex="-1" id="obg">Obrigado!</h2><div id="fimtxt"></div></div>
+</div></main>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/formulario.js"></script>
+<script>{
+const { $, all, esc, novoId, enviar, rascunho, emCrise, CRISE, foneOk } = Form;
+/* Página de agendamento que aparece no final, para quem aceitou os combinados. */
+const AGENDA = 'https://tinyurl.com/AgendarSessaoMaurizio';
+const f = $('f'), secs = all('section', f), arts = all('.art img'), cx = ['nome', 'fone', 'idade', 'objetivo', 'tratdet', 'motivo'], r = rascunho('form-terapia');
+let step = 0, busy = false, ID = novoId();
+$('crise').innerHTML = CRISE;
+const val = n => all(`input[name=${n}]:checked`).map(e => e.value).join('; ');
+const filho = () => val('para') === 'Para meu filho ou filha';
+const crise = () => emCrise(cx.map(i => $(i).value).join(' \n '));
+const cond = () => {
+  $('qidade').hidden = !filho();
+  $('lobj').textContent = filho() ? 'O que está acontecendo com seu filho ou filha, e o que você gostaria que mudasse?' : 'O que trouxe você até aqui, e o que gostaria que mudasse?';
+  $('ltrat').textContent = filho() ? 'Seu filho ou filha faz ou já fez algum tratamento psiquiátrico ou neurológico?' : 'Faz ou já fez algum tratamento psiquiátrico ou neurológico?';
+  $('qtrat').hidden = val('tratamento') !== 'Sim';
+  $('qmotivo').hidden = val('termos') !== 'Não estou de acordo';
+  $('crise').hidden = !crise();
+};
+const pic = n => arts.forEach((g, i) => { g.classList.toggle('on', i === n); g.setAttribute('aria-hidden', i !== n); });
+const show = foco => {
+  secs.forEach((s, i) => s.hidden = i !== step); pic(0);
+  all('.bar i').forEach((b, i) => b.classList.toggle('on', i <= step));
+  $('app').classList.toggle('later', step > 0); $('passo').textContent = `Passo ${step + 1} de 3`;
+  $('volta').hidden = !step; $('vai').textContent = step < 2 ? 'Continuar' : 'Enviar'; $('erro').hidden = true;
+  if (foco) { scrollTo(0, 0); secs[step].querySelector('h2').focus({ preventScroll: true }); }
+};
+const salvar = () => r.gravar({ ID, step, on: all('input:checked', f).map(e => e.id), tx: cx.map(i => $(i).value) });
+const erro = (t, id) => { $('erro').textContent = t; $('erro').hidden = false; if (id) $(id).focus(); };
+const fim = (nome, tipo) => {
+  r.gravar({ fim: { nome, tipo } });
+  f.hidden = true; $('fim').hidden = false; $('app').classList.add('later'); pic(1);
+  const n = nome ? ', ' + esc(nome.split(' ')[0]) : '';
+  if (tipo === 'crise') { $('obg').textContent = 'Recebi sua mensagem'; $('fimtxt').innerHTML = '<div class="nota crise">' + CRISE + '</div><p>Suas respostas chegaram para mim, e vou falar com você pelo WhatsApp. Pode ser que eu não veja na hora, então não espere por mim se precisar de ajuda agora.</p><p><b>Maurizio</b></p>'; }
+  else if (tipo === 'sem') { $('obg').innerHTML = 'Obrigado' + n + '!'; $('fimtxt').innerHTML = '<p>Recebi suas respostas e vou entrar em contato pelo WhatsApp para conversarmos sobre os combinados.</p><p><b>Maurizio</b></p>'; }
+  else { $('obg').innerHTML = 'Obrigado' + n + '!'; $('fimtxt').innerHTML = `<p>Agora é só escolher o melhor horário. Vou entrar em contato assim que possível.</p><p class="acoes"><a class="btn" href="${AGENDA}">Escolher o horário</a></p><p><b>Maurizio</b></p>`; }
+  scrollTo(0, 0); $('obg').focus({ preventScroll: true });
+};
+const conferir = () => {
+  if (step === 0 && !foneOk($('fone').value)) return erro('Confira o WhatsApp: use DDD e número, por exemplo (11) 90000-0000.', 'fone'), 0;
+  if (step === 2) {
+    if (!val('termos')) return erro('Diga se está de acordo com os dois combinados.', 'termos-0'), 0;
+    if (!val('gravacao')) return erro('Diga se as sessões podem ser gravadas.', 'gravacao-0'), 0;
+    if (!$('aceite').checked) return erro('Para eu entrar em contato, marque a autorização de uso das respostas.', 'aceite'), 0;
+  }
+  return 1;
+};
+f.addEventListener('input', () => { cond(); $('erro').hidden = true; salvar(); });
+$('volta').addEventListener('click', () => { if (!busy) { step--; show(1); salvar(); } });
+f.addEventListener('submit', async e => {
+  e.preventDefault(); if (busy || !conferir()) return;
+  if (step < 2) { step++; show(1); salvar(); return; }
+  busy = true; $('vai').disabled = true; $('vai').textContent = 'Enviando…';
+  const t = i => $(i).value.trim(), tipo = crise() ? 'crise' : val('termos') === 'Estou de acordo' ? 'link' : 'sem', nome = t('nome');
+  try {
+    await enviar('terapia', { id: ID, site: $('site').value, nome, fone: t('fone'), para: val('para'), idade: filho() ? t('idade') : '', tema: val('tema'), objetivo: t('objetivo'),
+      tratamento: val('tratamento') + (val('tratamento') === 'Sim' && t('tratdet') ? ': ' + t('tratdet') : ''), plano: val('plano') === 'Ainda não sei' ? 'A definir com Maurizio' : val('plano'),
+      pagamento: $('pagamento').checked ? 'Sim' : '', termos: val('termos') === 'Estou de acordo' ? 'Sim' : 'Não' + (t('motivo') ? ': ' + t('motivo') : ''),
+      gravacao: val('gravacao') === 'Sim, autorizo' ? 'Sim' : 'Não', situacao: { crise: 'CRISE', link: 'Link enviado', sem: 'Aguarda contato' }[tipo], aceite: 'Sim' });
+    fim(nome, tipo);
+  } catch (x) { $('vai').textContent = 'Enviar'; erro('Não consegui enviar. Toque em Enviar de novo; suas respostas continuam aqui. Se não der certo, me chame no Instagram @mcasalaspro.'); }
+  busy = false; $('vai').disabled = false;
+});
+f.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') e.preventDefault(); });
+const s = r.ler();
+if (s && s.fim) fim(s.fim.nome, s.fim.tipo);
+else { if (s && s.on) { ID = s.ID; s.on.forEach(i => { if ($(i)) $(i).checked = true; }); cx.forEach((i, k) => $(i).value = s.tx[k] || ''); step = s.step; } cond(); show(); }
+}</script>
+</body>
+</html>

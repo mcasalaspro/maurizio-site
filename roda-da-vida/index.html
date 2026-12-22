@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roda da Vida | Maurizio Casalaspro</title>
+<meta name="description" content="Descubra em poucos minutos quais áreas da sua vida precisam de mais atenção.">
+<!-- Só para quem recebeu o link: não aparece no Google. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d2135">
+<meta property="og:title" content="Roda da Vida">
+<meta property="og:description" content="Descubra em poucos minutos quais áreas da sua vida precisam de mais atenção.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://www.mauriziocasalaspro.com.br/roda-da-vida/">
+<meta property="og:image" content="https://www.mauriziocasalaspro.com.br/assets/img/compartilhar.jpg">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/formulario.css">
+</head>
+<body>
+<main id="app">
+<header class="side"><div class="txt">
+<div class="top"><h1>Roda da Vida</h1></div>
+<div class="intro"><p>Uma ferramenta simples para identificar desequilíbrios e se reconectar com o que realmente importa.</p><p>São <b>32 afirmações em 8 áreas</b>, uns 5 minutos. O resultado sai na hora, é gratuito, e só você e eu vemos suas respostas.</p><p class="ass"><b>Maurizio Casalaspro</b><br>Filosofia Clínica Integral</p></div></div>
+<div class="roda-lado" id="lado" aria-hidden="true"></div>
+</header>
+<div class="pane">
+<form id="f" novalidate>
+<div id="abre"><h2 tabindex="-1">Antes de começar</h2>
+<div class="bl"><label class="q" for="nome">Como devo chamar você?</label><small>Opcional.</small><input class="tx" id="nome" maxlength="80" autocomplete="name"></div>
+<div class="bl"><label class="q" for="email">Quer que eu fale com você sobre o resultado?</label><small>Se quiser, deixe seu e-mail.</small><input class="tx" id="email" type="email" maxlength="120" autocomplete="email"></div>
+<label class="ck" style="margin-bottom:22px"><input type="checkbox" id="aceite"><span>Autorizo Maurizio Casalaspro a receber e guardar minhas respostas, para acompanhar meu resultado.</span></label></div>
+<div id="perg" hidden>
+<div class="bar oito" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="st" id="passo"></p><h2 tabindex="-1" id="area" style="margin-bottom:6px"></h2><p id="desc" style="margin:0 0 6px"></p><p class="st" style="margin-bottom:24px">1 = Não concordo, 10 = Concordo</p>
+<div id="itens"></div></div>
+<div class="mel" aria-hidden="true"><label>Não preencha <input id="site" tabindex="-1" autocomplete="off"></label></div>
+<div class="nav"><button id="vai">Começar agora</button><button type="button" id="volta" hidden>Voltar</button></div>
+<p id="erro" role="alert" hidden></p>
+</form>
+<div class="res" id="falta" hidden><h2 tabindex="-1">Faltou responder</h2><p id="faltatxt"></p><div class="acoes"><button class="btn" id="irfalta">Responder o que falta</button><button class="btn sec" id="assim">Terminar assim mesmo</button></div></div>
+<div class="res" id="res" hidden></div>
+</div></main>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/formulario.js"></script>
+<script src="../assets/js/roda.js"></script>
+<script>{
+const { $, all, esc, novoId, enviar, rascunho, hoje, dataBr, doLink } = Form, { AREAS, FAIXAS, calcular, svg, pdf } = Roda;
+const f = $('f'), r = rascunho('form-roda');
+let E = { ID: novoId(), step: -1, resp: Array(32).fill(null), nome: '', email: '', ok: false, fim: null };
+const salvar = () => r.gravar(E);
+const lado = () => { $('lado').innerHTML = svg(AREAS, { atual: E.step < 0 ? 8 : E.step }); };
+const erro = (t, id) => { $('erro').textContent = t; $('erro').hidden = false; if (id) $(id).focus(); };
+const show = foco => {
+  const q = E.step >= 0; f.hidden = false; $('falta').hidden = $('res').hidden = true;
+  $('app').classList.toggle('later', q); $('app').classList.remove('fim'); $('abre').hidden = q; $('perg').hidden = !q; $('volta').hidden = !q; $('erro').hidden = true;
+  $('vai').textContent = !q ? 'Começar agora' : E.step < 7 ? 'Continuar' : 'Ver minha roda';
+  if (q) {
+    const a = AREAS[E.step]; $('passo').textContent = `Área ${E.step + 1} de 8`; $('area').textContent = a.nome; $('desc').textContent = a.desc;
+    all('.bar i').forEach((b, i) => b.classList.toggle('on', i <= E.step));
+    $('itens').innerHTML = a.itens.map((t, k) => { const n = E.step * 4 + k; return `<fieldset><legend>${t}</legend><div class="sc dez">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => `<label><input type="radio" name="p${n}" value="${v}" ${E.resp[n] === v ? 'checked' : ''}><span>${v}</span></label>`).join('')}</div></fieldset>`; }).join('');
+  }
+  lado(); if (foco) { scrollTo(0, 0); (q ? $('area') : $('abre').querySelector('h2')).focus({ preventScroll: true }); }
+};
+f.addEventListener('input', e => { const t = e.target; if (/^p\d+$/.test(t.name)) E.resp[+t.name.slice(1)] = +t.value; E.nome = $('nome').value.trim(); E.email = $('email').value.trim(); E.ok = $('aceite').checked; $('erro').hidden = true; salvar(); });
+f.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') e.preventDefault(); });
+$('volta').addEventListener('click', () => { E.step--; show(1); salvar(); });
+f.addEventListener('submit', e => {
+  e.preventDefault();
+  if (E.step < 0) {
+    if (E.email && !/^\S+@\S+\.\S+$/.test(E.email)) return erro('Confira o e-mail, ou deixe em branco.', 'email');
+    if (!E.ok) return erro('Para continuar, marque a autorização.', 'aceite');
+  }
+  if (E.step < 7) { E.step++; show(1); salvar(); return; }
+  const n = E.resp.filter(x => x == null).length;
+  if (!n) return terminar();
+  f.hidden = true; $('falta').hidden = false; $('faltatxt').textContent = (n === 1 ? 'Ficou 1 afirmação' : `Ficaram ${n} afirmações`) + ' sem resposta. Sem elas, o resultado fica incompleto: a pontuação geral não é calculada.';
+  scrollTo(0, 0); $('falta').querySelector('h2').focus({ preventScroll: true });
+});
+$('irfalta').addEventListener('click', () => { E.step = Math.floor(E.resp.findIndex(x => x == null) / 4); show(1); salvar(); });
+$('assim').addEventListener('click', () => terminar());
+
+/* visita = aberta pelo link da planilha: mostra o mapa e não envia nada. */
+const resultado = (d, visita) => {
+  const c = calcular(d.resp), x = c.faixa && FAIXAS[c.faixa], n = esc(d.nome);
+  f.hidden = $('falta').hidden = true; $('app').classList.add('later', 'fim'); $('lado').innerHTML = svg(AREAS, { atual: 8 });
+  $('res').hidden = false;
+  $('res').innerHTML = `<h2 tabindex="-1">${visita ? 'Roda da Vida' + (n ? ' de ' + n : '') : 'Encontre equilíbrio na sua vida!'}</h2><p>${visita ? 'Respondida em ' + dataBr(d.data) + '.' : (n ? n + ', veja' : 'Veja') + ' os resultados da sua Roda da Vida!'}</p>${svg(c.areas)}
+<div class="acoes"><button class="btn" id="bpdf">Salvar em PDF</button><button class="btn sec" id="bcomp" hidden>Compartilhar</button></div><p class="env" id="epdf" role="status"></p><p class="env" id="env" role="status"></p>` +
+    (x ? `<div class="faixa"><strong>${c.geral}<small> de 320</small></strong><span><b>${x.titulo}</b><br>“${x.lema}”</span></div>${x.texto.map(t => `<p>${t}</p>`).join('')}` : '<div class="nota"><p><b>Resultado incompleto.</b> A pontuação geral só é calculada com as 32 respostas.</p></div>') +
+    `<h3>Cada área</h3><ul class="barras">${c.areas.map(a => `<li style="--w:${a.pct || 0}%;--c:${a.cor}"><b>${a.nome}</b><span>${a.pct == null ? 'Incompleta' : a.pct + '% · ' + a.nivel}</span><i></i></li>`).join('')}</ul>` +
+    (visita ? '' : (c.faixa === 'C' ? '<p>Mesmo com bons resultados, sente que pode melhorar? Você tem o poder de resolver isso.</p>' : '<p>Se a sua Roda da Vida parece um pouco desequilibrada, não se preocupe: isso é comum. A boa notícia? Você tem o poder de resolver isso.</p>') + '<div class="acoes"><a class="btn sec" href="../terapia/">Quero agendar uma sessão</a></div>') +
+    '<p class="ajuda">Este resultado serve para reflexão e não é diagnóstico.' + (visita ? '' : ' Se precisar de ajuda agora: CVV <a href="tel:188">188</a>, SAMU <a href="tel:192">192</a>, Polícia <a href="tel:190">190</a>.') + '</p>';
+  const gerar = async (b, faz) => {
+    b.disabled = true; $('epdf').textContent = 'Preparando o PDF…'; $('epdf').className = 'env';
+    try { const p = await pdf(d); await faz(p); $('epdf').textContent = ''; } catch (e) { if (e.name === 'AbortError') $('epdf').textContent = ''; else { $('epdf').textContent = 'Não consegui gerar o PDF. Tente de novo.'; $('epdf').className = 'env ruim'; } }
+    b.disabled = false;
+  };
+  $('bpdf').addEventListener('click', e => gerar(e.target, p => { p.doc.save(p.arquivo); }));
+  /* No celular, compartilhar é o caminho mais fácil para guardar o arquivo ou mandar pelo WhatsApp. */
+  try { if (navigator.canShare && navigator.canShare({ files: [new File([''], 'a.pdf', { type: 'application/pdf' })] })) { $('bcomp').hidden = false; $('bcomp').addEventListener('click', e => gerar(e.target, p => navigator.share({ files: [new File([p.doc.output('blob')], p.arquivo, { type: 'application/pdf' })], title: 'Roda da Vida' }))); } } catch (e) {}
+  scrollTo(0, 0); $('res').querySelector('h2').focus({ preventScroll: true });
+};
+const mandar = async () => {
+  const s = $('env'); s.className = 'env'; s.textContent = 'Enviando suas respostas ao Maurizio…';
+  try { await enviar('roda', { id: E.ID, site: $('site').value, nome: E.nome, email: E.email, respostas: E.resp.map(x => x || '').join(','), aceite: 'Sim' }); E.fim.enviado = true; salvar(); s.textContent = 'Suas respostas chegaram ao Maurizio.'; }
+  catch (e) { s.className = 'env ruim'; s.innerHTML = 'Seu resultado está pronto, mas não consegui enviar uma cópia ao Maurizio. <button type="button" class="link" id="denovo">Tentar de novo</button>'; $('denovo').addEventListener('click', mandar); }
+};
+const terminar = () => { E.fim = E.fim || { data: hoje() }; salvar(); resultado({ nome: E.nome, data: E.fim.data, resp: E.resp }); if (!E.fim.enviado) mandar(); else $('env').textContent = 'Suas respostas chegaram ao Maurizio.'; };
+
+const link = doLink(32);
+if (link) resultado(link, true);
+else { const s = r.ler(); if (s && s.resp) E = s; $('nome').value = E.nome; $('email').value = E.email; $('aceite').checked = E.ok; if (E.fim) terminar(); else show(); }
+addEventListener('hashchange', () => location.reload());
+}</script>
+</body>
+</html>

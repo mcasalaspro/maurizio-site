@@ -5,9 +5,12 @@
      Enquanto o checkout não existir, deixe "#": o botão aparece, mas não leva a lugar nenhum.
    - emBreve: true mostra a tarja "Em breve" na capa e troca o botão de compra por "Em breve"
      (assets/js/em-breve.js). Quando o produto ficar pronto, apague o emBreve.
+   - formulariosEndpoint: endereço da planilha Feedback_Livro, usado pelos formulários de terapia,
+     Roda da Vida e pensamentos automáticos (apps-script/Formularios.gs).
    - formEndpoint: endereço do Apps Script (passo 3 do README), terminando em /exec. */
 window.SITE_CONFIG = {
   formEndpoint: "",
+  formulariosEndpoint: "https://script.google.com/macros/s/AKfycbyy9p3yn6ekAeg92Nm95y0d3eBpXPBjUih1VRSMOR-nPTTLJA-A-pB2Rm_byEUD5qKIaQ/exec",
 
   produtos: {
     "educando-alem-do-diagnostico": { preco: "R$ 79,90", link: "#" },

@@ -26,6 +26,12 @@ assets/js/nav.js            menu do site (botão "Menu" no celular e lista de eb
 assets/js/videos.js         vídeos do jogo (o primeiro toca sem som quando aparece na tela)
 assets/img/                 capa do livro, foto, depoimentos e imagens do Instagram
 apps-script/Codigo.gs       código que grava na planilha e manda o e-mail
+terapia/                    formulário de interesse em terapia (aparece no site)
+roda-da-vida/               Roda da Vida, só para quem recebe o link
+pensamentos-automaticos/    questionário de pensamentos automáticos, só para quem recebe o link
+assets/js/formulario.js     envio e rascunho desses três formulários (visual em assets/css/formulario.css)
+assets/js/roda.js, atq.js   perguntas, cálculo e gráfico; o cálculo se repete em Formularios.gs
+apps-script/Formularios.gs  grava os três na planilha do livro, uma aba para cada (instalação no topo do arquivo)
 publicar-no-github.bat      envia o site para o GitHub (Windows)
 robots.txt, sitemap.xml     para o Google
 PENDENCIAS.md               o que falta preencher

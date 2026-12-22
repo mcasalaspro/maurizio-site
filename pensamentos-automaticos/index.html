@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pensamentos automáticos | Maurizio Casalaspro</title>
+<meta name="description" content="Questionário para usar em terapia, com os pensamentos que surgem de forma espontânea.">
+<!-- Só para quem recebeu o link: não aparece no Google. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d2135">
+<meta property="og:title" content="Pensamentos automáticos">
+<meta property="og:description" content="Questionário para usar em terapia, com os pensamentos que surgem de forma espontânea.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://www.mauriziocasalaspro.com.br/pensamentos-automaticos/">
+<meta property="og:image" content="https://www.mauriziocasalaspro.com.br/assets/img/compartilhar.jpg">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/formulario.css">
+</head>
+<body>
+<main id="app">
+<header class="side"><div class="txt">
+<div class="top"><h1>Pensamentos automáticos</h1></div>
+<div class="intro"><p>São <b>30 frases curtas</b>, uns 4 minutos. Cada uma é um pensamento que pode ou não passar pela sua cabeça, não uma afirmação sobre você.</p><p>Só você e eu vemos as respostas.</p><p class="ass"><b>Maurizio Casalaspro</b><br>Filosofia Clínica Integral</p></div></div>
+<div class="art">
+<!-- Imagem provisória, do livro. A definitiva entra em pensamentos-automaticos/img/. -->
+<img class="on" src="../educando-alem-do-diagnostico/img/arte/cena.webp" style="object-position:50% 78%" alt="Criança sentada, olhando para cima, dentro de um feixe de luz dourada.">
+</div>
+</header>
+<div class="pane">
+<form id="f" novalidate>
+<div id="abre"><h2 tabindex="-1">Antes de começar</h2>
+<div class="bl"><label class="q" for="nome">Seu nome</label><small>Opcional.</small><input class="tx" id="nome" maxlength="80" autocomplete="name"></div>
+<div class="bl"><label class="q" for="fone">Telefone para contato <span class="req">(obrigatório)</span></label><small>O contato será feito via WhatsApp.</small><input class="tx" id="fone" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" placeholder="(11) 90000-0000"></div>
+<p class="q">Leia as orientações</p>
+<ul class="lista"><li>Responda com base nos últimos dias ou semanas.</li><li><b>Não há respostas certas ou erradas.</b> O objetivo é identificar pensamentos que surgem de forma espontânea.</li><li>Não tente analisar ou corrigir os pensamentos agora.</li><li>Toque uma vez na resposta, e a próxima frase aparece sozinha.</li></ul>
+<div class="nota"><p>Esta é uma ferramenta exploratória, para ser usada em terapia. <b>Não tem finalidade de diagnóstico psicológico ou psiquiátrico</b> de nenhum tipo.</p><p>As técnicas e escalas usadas aqui se baseiam em instrumentos reconhecidos da Terapia Cognitivo-Comportamental (Beck, Burns, Hollon e Kendall) e da Terapia de Aceitação e Compromisso (Hayes).</p></div>
+<label class="ck" style="margin-bottom:22px"><input type="checkbox" id="aceite"><span>Autorizo Maurizio Casalaspro a receber e guardar minhas respostas, que são dados de saúde, para usar no meu acompanhamento.</span></label></div>
+<div class="mel" aria-hidden="true"><label>Não preencha <input id="site" tabindex="-1" autocomplete="off"></label></div>
+<div class="nav" id="nav"><button id="vai">Começar</button></div>
+<p id="erro" role="alert" hidden></p>
+<div id="perg" hidden>
+<div class="bar um" aria-hidden="true"><i id="prog"></i></div>
+<p class="st" id="passo"></p><p class="st">Com que frequência este pensamento passa pela sua cabeça?</p>
+<h2 class="frase" id="frase" tabindex="-1"></h2>
+<div class="resp" id="resp"><button type="button" data-v="1">Nunca</button><button type="button" data-v="2">Às vezes</button><button type="button" data-v="3">Quase sempre</button></div>
+<div class="duas"><button type="button" class="link" id="volta">Voltar</button><button type="button" class="link" id="pula">Pular esta frase</button></div>
+<p class="ajuda">Você pode parar quando quiser. <button type="button" class="link" id="para" style="padding:0">Não estou bem, quero parar</button><br>Se precisar de ajuda agora: CVV <a href="tel:188">188</a>, SAMU <a href="tel:192">192</a>, Polícia <a href="tel:190">190</a>.</p></div>
+</form>
+<div class="res" id="falta" hidden><h2 tabindex="-1">Faltou responder</h2><p id="faltatxt"></p><div class="acoes"><button class="btn" id="irfalta">Responder o que falta</button><button class="btn sec" id="assim">Terminar assim mesmo</button></div></div>
+<div class="res" id="res" hidden></div>
+</div></main>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/formulario.js"></script>
+<script src="../assets/js/atq.js"></script>
+<script>{
+const { $, all, esc, novoId, enviar, rascunho, CRISE, foneOk, hoje, dataBr, doLink } = Form, { FRASES, calcular, svg } = ATQ;
+const f = $('f'), r = rascunho('form-atq');
+let E = { ID: novoId(), i: -1, resp: Array(30).fill(null), nome: '', fone: '', ok: false, fim: null }, trava = false, soFalta = false;
+const salvar = () => r.gravar(E);
+const erro = (t, id) => { $('erro').textContent = t; $('erro').hidden = false; if (id) $(id).focus(); };
+const show = foco => {
+  const q = E.i >= 0; f.hidden = false; $('falta').hidden = $('res').hidden = true;
+  $('app').classList.toggle('later', q); $('abre').hidden = $('nav').hidden = q; $('perg').hidden = !q; $('erro').hidden = true;
+  if (q) {
+    $('passo').textContent = `Frase ${E.i + 1} de 30`; $('prog').style.setProperty('--w', E.i / 30 * 100 + '%'); $('frase').textContent = `“${FRASES[E.i][0]}”`;
+    all('#resp button').forEach(b => { const s = E.resp[E.i] === +b.dataset.v; b.classList.toggle('sim', s); b.setAttribute('aria-pressed', s); });
+  }
+  if (foco) { if (scrollY > 260 || !q || E.i === 0) scrollTo(0, 0); (q ? $('frase') : $('abre').querySelector('h2')).focus({ preventScroll: true }); }
+};
+const avancar = () => {
+  if (soFalta) { const n = E.resp.findIndex((x, k) => x == null && k > E.i); if (n < 0) return conferir(); E.i = n; }
+  else if (E.i === 29) return conferir(); else E.i++;
+  salvar(); show(1);
+};
+const conferir = () => {
+  salvar(); const n = E.resp.filter(x => x == null).length; if (!n) return terminar();
+  f.hidden = true; $('falta').hidden = false; $('faltatxt').textContent = (n === 1 ? 'Ficou 1 frase' : `Ficaram ${n} frases`) + ' sem resposta. O resultado só é calculado com as 30.';
+  scrollTo(0, 0); $('falta').querySelector('h2').focus({ preventScroll: true });
+};
+/* A trava ignora o segundo toque, para não responder a frase seguinte sem querer. */
+$('resp').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || trava) return; trava = true; E.resp[E.i] = +b.dataset.v; salvar();
+  all('#resp button').forEach(x => x.classList.toggle('sim', x === b)); setTimeout(() => { trava = false; avancar(); }, 320);
+});
+$('pula').addEventListener('click', () => { if (!trava) { E.resp[E.i] = null; avancar(); } });
+$('volta').addEventListener('click', () => { if (trava) return; soFalta = false; E.i--; salvar(); show(1); });
+f.addEventListener('input', () => { E.nome = $('nome').value.trim(); E.fone = $('fone').value.trim(); E.ok = $('aceite').checked; $('erro').hidden = true; salvar(); });
+f.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') e.preventDefault(); });
+f.addEventListener('submit', e => {
+  e.preventDefault(); if (E.i >= 0) return;
+  if (!foneOk(E.fone)) return erro('Confira o telefone: use DDD e número, por exemplo (11) 90000-0000.', 'fone');
+  if (!E.ok) return erro('Para continuar, marque a autorização.', 'aceite');
+  E.i = 0; salvar(); show(1);
+});
+$('irfalta').addEventListener('click', () => { soFalta = true; E.i = E.resp.findIndex(x => x == null); salvar(); show(1); });
+$('assim').addEventListener('click', () => terminar());
+
+const tela = html => { f.hidden = $('falta').hidden = true; $('app').classList.add('later'); $('res').hidden = false; $('res').innerHTML = html; scrollTo(0, 0); $('res').querySelector('h2').focus({ preventScroll: true }); };
+const base = () => ({ id: E.ID, site: $('site').value, nome: E.nome, fone: E.fone, aceite: 'Sim' });
+$('para').addEventListener('click', () => {
+  if (trava) return;
+  tela(`<h2 tabindex="-1">Tudo bem parar por aqui</h2><p>Suas respostas não foram enviadas. Você está em segurança agora?</p><div class="nota crise">${CRISE}</div><p>Se quiser, aviso o Maurizio que você parou e gostaria de falar com ele. Ele pode não ver na hora, então não espere por ele se precisar de ajuda agora.</p><div class="acoes"><button class="btn" id="avisa">Avisar o Maurizio</button><button class="btn sec" id="segue">Voltar às frases</button></div><p class="env" id="env" role="status"></p>`);
+  $('segue').addEventListener('click', () => show(1));
+  $('avisa').addEventListener('click', async e => {
+    e.target.disabled = true; $('env').className = 'env'; $('env').textContent = 'Avisando…';
+    try { await enviar('atq', { ...base(), id: E.ID + '-p', respostas: '', situacao: 'Parou' }); $('env').textContent = 'Pronto, o aviso foi enviado.'; }
+    catch (x) { e.target.disabled = false; $('env').className = 'env ruim'; $('env').textContent = 'Não consegui avisar. Se puder, mande uma mensagem direto para ele.'; }
+  });
+});
+/* visita = aberta pelo link da planilha: mostra o gráfico e não envia nada. */
+const resultado = (d, visita) => {
+  const c = calcular(d.resp), n = esc(d.nome);
+  const lista = c ? svg(c) + `<ul class="barras">${c.map(a => `<li style="--w:${a.pct}%"><b>${a.nome}</b><span>${a.pct}%</span><i></i></li>`).join('')}</ul>` : '<div class="nota"><p><b>Resultado incompleto.</b> Ele só é calculado com as 30 frases respondidas.</p></div>';
+  tela(visita ? `<h2 tabindex="-1">Pensamentos automáticos${n ? ' de ' + n : ''}</h2><p>Respondido em ${dataBr(d.data)}.</p>${lista}<h3>Respostas</h3><ul class="barras">${FRASES.map((q, i) => `<li><span>${q[0]}</span><b>${['—', 'Nunca', 'Às vezes', 'Quase sempre'][d.resp[i] || 0]}</b></li>`).join('')}</ul>`
+    : `<h2 tabindex="-1">${n || 'Seu resultado'}</h2><p class="env" id="env" role="status"></p><p><b>Entenda:</b> este relatório não define quem você é, apenas mostra como sua mente tenta proteger você, às vezes de formas que acabam gerando mais sofrimento do que alívio.</p><p>O passo seguinte é aprender a lidar com esses pensamentos sem ser prejudicado por eles.</p><p>Em nossas sessões de terapia, você vai descobrir que não precisa lutar contra sua mente, mas sim mudar a forma de se relacionar com ela.</p><h3>Veja seu resultado</h3>${lista}<p>Se quiser, vamos juntos transformar esses números em experiência viva: presença, aceitação e ação alinhada ao que realmente importa para você.</p><div class="acoes"><a class="btn" href="../terapia/">Agende sua sessão</a></div><p class="ajuda">Não é um diagnóstico. Se precisar de ajuda agora: CVV <a href="tel:188">188</a>, SAMU <a href="tel:192">192</a>, Polícia <a href="tel:190">190</a>.</p>`);
+};
+const mandar = async () => {
+  const s = $('env'); s.className = 'env'; s.textContent = 'Enviando suas respostas ao Maurizio…';
+  try { await enviar('atq', { ...base(), respostas: E.resp.map(x => x || '').join(',') }); E.fim.enviado = true; salvar(); s.textContent = 'Suas respostas chegaram ao Maurizio.'; }
+  catch (e) { s.className = 'env ruim'; s.innerHTML = 'Seu resultado está pronto, mas não consegui enviar uma cópia ao Maurizio. <button type="button" class="link" id="denovo">Tentar de novo</button>'; $('denovo').addEventListener('click', mandar); }
+};
+const terminar = () => { E.fim = E.fim || { data: hoje() }; salvar(); resultado({ nome: E.nome, data: E.fim.data, resp: E.resp }); if (!E.fim.enviado) mandar(); else $('env').textContent = 'Suas respostas chegaram ao Maurizio.'; };
+
+const link = doLink(30);
+if (link) resultado(link, true);
+else { const s = r.ler(); if (s && s.resp) E = s; $('nome').value = E.nome; $('fone').value = E.fone; $('aceite').checked = E.ok; if (E.fim) terminar(); else show(); }
+addEventListener('hashchange', () => location.reload());
+}</script>
+</body>
+</html>
