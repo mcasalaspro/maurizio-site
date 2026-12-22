@@ -89,6 +89,7 @@ textarea{min-height:112px;resize:vertical;display:block}
 <img src="img/arte/ordem-afetiva.webp" style="object-position:50% 58%" alt="Mãe agachada à altura do filho, os dois se olhando e sorrindo.">
 <img src="img/arte/ordem-espiritual.webp" style="object-position:40% 72%" alt="Pai e filho de mãos dadas, caminhando em direção à luz.">
 <img class="mesa" src="img/arte/familia-mesa.webp" style="object-position:60% 72%" alt="Pai, mãe e filho jantando juntos à mesa, conversando e sorrindo.">
+<img src="img/arte/leitura-pais.webp" style="object-position:50% 45%" alt="Mãe e pai conversam no sofá com um livro aberto, e o filho brinca ao fundo.">
 </div></header>
 <div class="pane">
 <form id="f" novalidate>
@@ -150,7 +151,7 @@ const show=foco=>{secs.forEach((s,i)=>s.hidden=i!==step);pic(step);all('.bar i')
 $('app').classList.toggle('later',step>0);$('passo').textContent=`Passo ${step+1} de 4`;$('volta').hidden=!step;$('vai').textContent=step<3?'Continuar':'Enviar';$('erro').hidden=true;
 if(foco){scrollTo(0,0);secs[step].querySelector('h2').focus({preventScroll:true})}};
 const erro=t=>{$('erro').textContent=t;$('erro').hidden=false};
-const fim=()=>{try{localStorage.removeItem(KEY);localStorage.setItem(FEITO,'1')}catch(e){}$('app').classList.add('later');f.hidden=true;$('fim').hidden=false;pic(4);scrollTo(0,0);$('fim').querySelector('h2').focus({preventScroll:true})};
+const fim=()=>{try{localStorage.removeItem(KEY);localStorage.setItem(FEITO,'1')}catch(e){}$('app').classList.add('later');f.hidden=true;$('fim').hidden=false;pic(5);scrollTo(0,0);$('fim').querySelector('h2').focus({preventScroll:true})};
 f.addEventListener('input',e=>{const t=e.target;
 if(t.name==='incomodo'&&t.checked){const nada=t.value==='Nada me incomodou';all('input[name=incomodo]').forEach(x=>{if(x!==t&&(nada||x.value==='Nada me incomodou'))x.checked=false})}
 cond();$('erro').hidden=true;save()});

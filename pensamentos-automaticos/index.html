@@ -24,8 +24,8 @@
 <div class="top"><h1>Pensamentos automáticos</h1></div>
 <div class="intro"><p>São <b>30 frases curtas</b>, uns 4 minutos. Cada uma é um pensamento que pode ou não passar pela sua cabeça, não uma afirmação sobre você.</p><p>Só você e eu vemos as respostas.</p><p class="ass"><b>Maurizio Casalaspro</b><br>Filosofia Clínica Integral</p></div></div>
 <div class="art">
-<!-- Imagem provisória, do livro. A definitiva entra em pensamentos-automaticos/img/. -->
-<img class="on" src="../educando-alem-do-diagnostico/img/arte/cena.webp" style="object-position:50% 78%" alt="Criança sentada, olhando para cima, dentro de um feixe de luz dourada.">
+<img class="on" src="img/nuvens.webp" style="object-position:50% 21%" alt="Pessoa sentada no chão observa, tranquila, pequenas nuvens passarem pela luz.">
+<img src="img/janela.webp" aria-hidden="true" style="object-position:50% 34%" alt="A mesma pessoa respira de olhos fechados junto a uma janela aberta.">
 </div>
 </header>
 <div class="pane">
@@ -59,9 +59,10 @@ const { $, all, esc, novoId, enviar, rascunho, CRISE, foneOk, hoje, dataBr, doLi
 const f = $('f'), r = rascunho('form-atq');
 let E = { ID: novoId(), i: -1, resp: Array(30).fill(null), nome: '', fone: '', ok: false, fim: null }, trava = false, soFalta = false;
 const salvar = () => r.gravar(E);
+const pic = n => all('.art img').forEach((g, i) => { g.classList.toggle('on', i === n); g.setAttribute('aria-hidden', i !== n); });
 const erro = (t, id) => { $('erro').textContent = t; $('erro').hidden = false; if (id) $(id).focus(); };
 const show = foco => {
-  const q = E.i >= 0; f.hidden = false; $('falta').hidden = $('res').hidden = true;
+  const q = E.i >= 0; pic(0); f.hidden = false; $('falta').hidden = $('res').hidden = true;
   $('app').classList.toggle('later', q); $('abre').hidden = $('nav').hidden = q; $('perg').hidden = !q; $('erro').hidden = true;
   if (q) {
     $('passo').textContent = `Frase ${E.i + 1} de 30`; $('prog').style.setProperty('--w', E.i / 30 * 100 + '%'); $('frase').textContent = `“${FRASES[E.i][0]}”`;
@@ -98,7 +99,7 @@ f.addEventListener('submit', e => {
 $('irfalta').addEventListener('click', () => { soFalta = true; E.i = E.resp.findIndex(x => x == null); salvar(); show(1); });
 $('assim').addEventListener('click', () => terminar());
 
-const tela = html => { f.hidden = $('falta').hidden = true; $('app').classList.add('later'); $('res').hidden = false; $('res').innerHTML = html; scrollTo(0, 0); $('res').querySelector('h2').focus({ preventScroll: true }); };
+const tela = html => { pic(1); f.hidden = $('falta').hidden = true; $('app').classList.add('later'); $('res').hidden = false; $('res').innerHTML = html; scrollTo(0, 0); $('res').querySelector('h2').focus({ preventScroll: true }); };
 const base = () => ({ id: E.ID, site: $('site').value, nome: E.nome, fone: E.fone, aceite: 'Sim' });
 $('para').addEventListener('click', () => {
   if (trava) return;

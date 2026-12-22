@@ -23,7 +23,11 @@
 <header class="side"><div class="txt">
 <div class="top"><h1>Roda da Vida</h1></div>
 <div class="intro"><p>Uma ferramenta simples para identificar desequilíbrios e se reconectar com o que realmente importa.</p><p>São <b>32 afirmações em 8 áreas</b>, uns 5 minutos. O resultado sai na hora, é gratuito, e só você e eu vemos suas respostas.</p><p class="ass"><b>Maurizio Casalaspro</b><br>Filosofia Clínica Integral</p></div></div>
-<div class="roda-lado" id="lado" aria-hidden="true"></div>
+<div class="art">
+<img class="on" src="img/roda.webp" style="object-position:50% 37%" alt="Mulher ao lado de uma grande roda de madeira com oito fatias coloridas.">
+<img src="img/jardim.webp" aria-hidden="true" style="object-position:50% 45%" alt="Homem regando um jardim redondo dividido em oito canteiros.">
+</div>
+<div class="roda-lado" id="lado" aria-hidden="true" hidden></div>
 </header>
 <div class="pane">
 <form id="f" novalidate>
@@ -50,7 +54,9 @@ const { $, all, esc, novoId, enviar, rascunho, foneOk, hoje, dataBr, doLink } = 
 const f = $('f'), r = rascunho('form-roda');
 let E = { ID: novoId(), step: -1, resp: Array(32).fill(null), nome: '', fone: '', ok: false, fim: null };
 const salvar = () => r.gravar(E);
-const lado = () => { $('lado').innerHTML = svg(AREAS, { atual: E.step < 0 ? 8 : E.step }); };
+/* Ilustração na abertura (0) e no resultado (1); durante as perguntas, a roda do andamento. */
+const pic = n => { document.querySelector('.art').hidden = n < 0; $('lado').hidden = n >= 0; all('.art img').forEach((g, i) => { g.classList.toggle('on', i === n); g.setAttribute('aria-hidden', i !== n); }); };
+const lado = () => { pic(E.step < 0 ? 0 : -1); if (E.step >= 0) $('lado').innerHTML = svg(AREAS, { atual: E.step }); };
 const erro = (t, id) => { $('erro').textContent = t; $('erro').hidden = false; if (id) $(id).focus(); };
 const show = foco => {
   const q = E.step >= 0; f.hidden = false; $('falta').hidden = $('res').hidden = true;
@@ -85,7 +91,7 @@ $('assim').addEventListener('click', () => terminar());
 /* visita = aberta pelo link da planilha: mostra o mapa e não envia nada. */
 const resultado = (d, visita) => {
   const c = calcular(d.resp), x = c.faixa && FAIXAS[c.faixa], n = esc(d.nome);
-  f.hidden = $('falta').hidden = true; $('app').classList.add('later', 'fim'); $('lado').innerHTML = svg(AREAS, { atual: 8 });
+  f.hidden = $('falta').hidden = true; $('app').classList.add('later', 'fim'); pic(1);
   $('res').hidden = false;
   $('res').innerHTML = `<h2 tabindex="-1">${visita ? 'Roda da Vida' + (n ? ' de ' + n : '') : 'Encontre equilíbrio na sua vida!'}</h2><p>${visita ? 'Respondida em ' + dataBr(d.data) + '.' : (n ? n + ', veja' : 'Veja') + ' os resultados da sua Roda da Vida!'}</p>${svg(c.areas)}
 <div class="acoes"><button class="btn" id="bpdf">Salvar em PDF</button><button class="btn sec" id="bcomp" hidden>Compartilhar</button></div><p class="env" id="epdf" role="status"></p><p class="env" id="env" role="status"></p>` +

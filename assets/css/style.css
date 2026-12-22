@@ -267,6 +267,11 @@ a:hover { color: var(--creme); }
 
 /* ---------- Contato (formulário) ---------- */
 .contato .titulo-marca { font-size: clamp(36px, 5vw, 56px); line-height: 1.04; max-width: 780px; }
+.contato__arte { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 16px; margin-top: 40px; }
+@media (min-width: 1000px) {
+  .contato__grade { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: stretch; }
+  .contato__arte { order: 2; height: calc(100% - 40px); aspect-ratio: auto; object-position: 72% 50%; }
+}
 .form {
   margin-top: 40px; max-width: 760px;
   display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px 24px;
