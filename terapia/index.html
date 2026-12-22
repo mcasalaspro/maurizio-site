@@ -33,7 +33,7 @@
 <div class="bar" aria-hidden="true" style="grid-template-columns:repeat(3,1fr)"><i></i><i></i><i></i></div>
 <p class="st" id="passo">Passo 1 de 3</p>
 <section><h2 tabindex="-1">Sobre você</h2>
-<div class="bl"><label class="q" for="nome">Como você se chama?</label><input class="tx" id="nome" maxlength="120" autocomplete="name"></div>
+<div class="bl"><label class="q" for="nome">Como você se chama? <span class="req">(obrigatório)</span></label><input class="tx" id="nome" maxlength="120" autocomplete="name"></div>
 <div class="bl"><label class="q" for="fone">Qual é o seu WhatsApp? <span class="req">(obrigatório)</span></label><small>Com DDD. É por ele que vou falar com você.</small><input class="tx" id="fone" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" placeholder="(11) 90000-0000"></div>
 <fieldset><legend>Para quem é o atendimento?</legend><div class="op"><label><input type="radio" name="para" id="para-0" value="Para mim"><span>Para mim</span></label><label><input type="radio" name="para" id="para-1" value="Para o casal"><span>Para o casal</span></label><label><input type="radio" name="para" id="para-2" value="Para meu filho ou filha"><span>Para meu filho ou filha</span></label></div></fieldset>
 <div class="bl" id="qidade" hidden><label class="q" for="idade">Qual é a idade?</label><input class="tx" id="idade" maxlength="40" style="max-width:220px"><small style="margin:10px 0 0">No atendimento de crianças, faço um relatório para os pais após cada sessão.</small></div>
@@ -102,6 +102,7 @@ const fim = (nome, tipo) => {
   scrollTo(0, 0); $('obg').focus({ preventScroll: true });
 };
 const conferir = () => {
+  if (step === 0 && !$('nome').value.trim()) return erro('Escreva seu nome para continuar.', 'nome'), 0;
   if (step === 0 && !foneOk($('fone').value)) return erro('Confira o WhatsApp: use DDD e número, por exemplo (11) 90000-0000.', 'fone'), 0;
   if (step === 2) {
     if (!val('termos')) return erro('Diga se está de acordo com os dois combinados.', 'termos-0'), 0;

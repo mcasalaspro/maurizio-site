@@ -28,8 +28,8 @@
 <div class="pane">
 <form id="f" novalidate>
 <div id="abre"><h2 tabindex="-1">Antes de começar</h2>
-<div class="bl"><label class="q" for="nome">Como devo chamar você?</label><small>Opcional.</small><input class="tx" id="nome" maxlength="80" autocomplete="name"></div>
-<div class="bl"><label class="q" for="email">Quer que eu fale com você sobre o resultado?</label><small>Se quiser, deixe seu e-mail.</small><input class="tx" id="email" type="email" maxlength="120" autocomplete="email"></div>
+<div class="bl"><label class="q" for="nome">Como devo chamar você? <span class="req">(obrigatório)</span></label><input class="tx" id="nome" maxlength="80" autocomplete="name"></div>
+<div class="bl"><label class="q" for="fone">Seu WhatsApp</label><small>Opcional. Deixe se quiser que eu fale com você sobre o resultado.</small><input class="tx" id="fone" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" placeholder="(11) 90000-0000"></div>
 <label class="ck" style="margin-bottom:22px"><input type="checkbox" id="aceite"><span>Autorizo Maurizio Casalaspro a receber e guardar minhas respostas, para acompanhar meu resultado.</span></label></div>
 <div id="perg" hidden>
 <div class="bar oito" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -46,9 +46,9 @@
 <script src="../assets/js/formulario.js"></script>
 <script src="../assets/js/roda.js"></script>
 <script>{
-const { $, all, esc, novoId, enviar, rascunho, hoje, dataBr, doLink } = Form, { AREAS, FAIXAS, calcular, svg, pdf } = Roda;
+const { $, all, esc, novoId, enviar, rascunho, foneOk, hoje, dataBr, doLink } = Form, { AREAS, FAIXAS, calcular, svg, pdf } = Roda;
 const f = $('f'), r = rascunho('form-roda');
-let E = { ID: novoId(), step: -1, resp: Array(32).fill(null), nome: '', email: '', ok: false, fim: null };
+let E = { ID: novoId(), step: -1, resp: Array(32).fill(null), nome: '', fone: '', ok: false, fim: null };
 const salvar = () => r.gravar(E);
 const lado = () => { $('lado').innerHTML = svg(AREAS, { atual: E.step < 0 ? 8 : E.step }); };
 const erro = (t, id) => { $('erro').textContent = t; $('erro').hidden = false; if (id) $(id).focus(); };
@@ -63,13 +63,14 @@ const show = foco => {
   }
   lado(); if (foco) { scrollTo(0, 0); (q ? $('area') : $('abre').querySelector('h2')).focus({ preventScroll: true }); }
 };
-f.addEventListener('input', e => { const t = e.target; if (/^p\d+$/.test(t.name)) E.resp[+t.name.slice(1)] = +t.value; E.nome = $('nome').value.trim(); E.email = $('email').value.trim(); E.ok = $('aceite').checked; $('erro').hidden = true; salvar(); });
+f.addEventListener('input', e => { const t = e.target; if (/^p\d+$/.test(t.name)) E.resp[+t.name.slice(1)] = +t.value; E.nome = $('nome').value.trim(); E.fone = $('fone').value.trim(); E.ok = $('aceite').checked; $('erro').hidden = true; salvar(); });
 f.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') e.preventDefault(); });
 $('volta').addEventListener('click', () => { E.step--; show(1); salvar(); });
 f.addEventListener('submit', e => {
   e.preventDefault();
   if (E.step < 0) {
-    if (E.email && !/^\S+@\S+\.\S+$/.test(E.email)) return erro('Confira o e-mail, ou deixe em branco.', 'email');
+    if (!E.nome) return erro('Escreva seu nome para continuar.', 'nome');
+    if (E.fone && !foneOk(E.fone)) return erro('Confira o WhatsApp, com DDD, ou deixe em branco.', 'fone');
     if (!E.ok) return erro('Para continuar, marque a autorização.', 'aceite');
   }
   if (E.step < 7) { E.step++; show(1); salvar(); return; }
@@ -104,14 +105,14 @@ const resultado = (d, visita) => {
 };
 const mandar = async () => {
   const s = $('env'); s.className = 'env'; s.textContent = 'Enviando suas respostas ao Maurizio…';
-  try { await enviar('roda', { id: E.ID, site: $('site').value, nome: E.nome, email: E.email, respostas: E.resp.map(x => x || '').join(','), aceite: 'Sim' }); E.fim.enviado = true; salvar(); s.textContent = 'Suas respostas chegaram ao Maurizio.'; }
+  try { await enviar('roda', { id: E.ID, site: $('site').value, nome: E.nome, fone: E.fone, respostas: E.resp.map(x => x || '').join(','), aceite: 'Sim' }); E.fim.enviado = true; salvar(); s.textContent = 'Suas respostas chegaram ao Maurizio.'; }
   catch (e) { s.className = 'env ruim'; s.innerHTML = 'Seu resultado está pronto, mas não consegui enviar uma cópia ao Maurizio. <button type="button" class="link" id="denovo">Tentar de novo</button>'; $('denovo').addEventListener('click', mandar); }
 };
 const terminar = () => { E.fim = E.fim || { data: hoje() }; salvar(); resultado({ nome: E.nome, data: E.fim.data, resp: E.resp }); if (!E.fim.enviado) mandar(); else $('env').textContent = 'Suas respostas chegaram ao Maurizio.'; };
 
 const link = doLink(32);
 if (link) resultado(link, true);
-else { const s = r.ler(); if (s && s.resp) E = s; $('nome').value = E.nome; $('email').value = E.email; $('aceite').checked = E.ok; if (E.fim) terminar(); else show(); }
+else { const s = r.ler(); if (s && s.resp) E = s; $('nome').value = E.nome; $('fone').value = E.fone || ''; $('aceite').checked = E.ok; if (E.fim) terminar(); else show(); }
 addEventListener('hashchange', () => location.reload());
 }</script>
 </body>

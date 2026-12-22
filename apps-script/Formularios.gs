@@ -25,7 +25,7 @@ var F_CATEGORIAS = [['C', 'Catastrofização', 10], ['D', 'Desesperança', 19], 
 // Uma aba por formulário. A última coluna (Código) evita gravar a mesma resposta duas vezes.
 var F_FORMS = {
   terapia: { aba: 'Terapia', colunas: ['Data', 'Situação', 'Nome', 'WhatsApp', 'Atendimento para', 'Idade do filho', 'Temas', 'O que trouxe e o que quer mudar', 'Tratamento psiquiátrico ou neurológico', 'Plano de interesse', 'Falar sobre pagamento', 'Aceitou os combinados', 'Aceitou a gravação', 'Autorizou o uso dos dados', 'Observações', 'Código'], largas: [8], montar: f_terapia_ },
-  roda: { aba: 'Roda da Vida', colunas: ['Data', 'Nome', 'E-mail', 'Mapa', 'Pontos (até 320)', 'Resultado'].concat(F_AREAS.map(function (a) { return a + ' %'; }), F_AFIRMACOES, ['Autorizou o uso dos dados', 'Código']), largas: [], link: 4, montar: f_roda_ },
+  roda: { aba: 'Roda da Vida', colunas: ['Data', 'Nome', 'WhatsApp', 'Mapa', 'Pontos (até 320)', 'Resultado'].concat(F_AREAS.map(function (a) { return a + ' %'; }), F_AFIRMACOES, ['Autorizou o uso dos dados', 'Código']), largas: [], link: 4, montar: f_roda_ },
   atq: { aba: 'Pensamentos', colunas: ['Data', 'Nome', 'WhatsApp', 'Mapa', 'Situação'].concat(F_CATEGORIAS.map(function (c) { return c[1] + ' %'; }), F_FRASES.map(function (x) { return x[0]; }), ['Autorizou o uso dos dados', 'Código']), largas: [], link: 4, montar: f_atq_ }
 };
 
@@ -40,7 +40,7 @@ function doPost(e) {
   var def = Object.prototype.hasOwnProperty.call(F_FORMS, p.form) ? F_FORMS[p.form] : null;
   if (!def) return f_json_({ ok: false });
   if (p.site) return f_json_({ ok: true, form: p.form }); // armadilha para robôs
-  if (!p.id || p.aceite !== 'Sim') return f_json_({ ok: false });
+  if (!p.id || p.aceite !== 'Sim' || !f_limpar_(p.nome, 120)) return f_json_({ ok: false });
 
   var r = def.montar(p);
   if (!r) return f_json_({ ok: false });
@@ -67,7 +67,7 @@ function doPost(e) {
 
 /** Rode uma vez pelo editor: cria as três abas e pede as autorizações. */
 function configurarFormularios() {
-  Object.keys(F_FORMS).forEach(function (k) { f_aba_(F_FORMS[k]); });
+  Object.keys(F_FORMS).forEach(function (k) { var d = F_FORMS[k]; f_aba_(d).getRange(1, 1, 1, d.colunas.length).setValues([d.colunas]); });
   Logger.log('Tudo pronto. Abas criadas. E-mails de aviso disponíveis hoje: ' + MailApp.getRemainingDailyQuota());
 }
 
@@ -77,7 +77,7 @@ function f_terapia_(p) {
   var c = function (k, m) { return f_limpar_(p[k], m || 200); };
   var fone = c('fone', 30), dig = fone.replace(/\D/g, '');
   if (dig.length < 10 || dig.length > 15) return null;
-  var crise = p.situacao === 'CRISE', nome = c('nome', 120) || 'não informado';
+  var crise = p.situacao === 'CRISE', nome = c('nome', 120);
   var ou = function (v) { return v || 'não informado'; };
   var v = [c('situacao', 40), nome, fone, ou(c('para')), c('idade', 40), ou(c('tema', 400)), ou(c('objetivo', 3000)), ou(c('tratamento', 400)), ou(c('plano')), ou(c('pagamento', 10)), c('termos', 700), c('gravacao', 10), 'Sim', ''];
   var rot = F_FORMS.terapia.colunas;
@@ -100,7 +100,7 @@ function f_roda_(p) {
   var geral = r.indexOf('') >= 0 ? '' : f_soma_(r);
   var res = geral === '' ? 'Incompleto' : geral <= 80 ? 'A – Baixa' : geral <= 240 ? 'B – Média' : 'C – Alta';
   var mapa = f_mapa_('roda-da-vida/', r, nome);
-  return { valores: [nome, f_limpar_(p.email, 120), '', geral, res].concat(pct, r, ['Sim']), mapa: mapa, assunto: 'Roda da Vida: ' + (nome || 'sem nome'), aviso: (nome || 'Alguém') + ' respondeu a Roda da Vida. O mapa está na planilha, aba Roda da Vida.' };
+  return { valores: [nome, f_limpar_(p.fone, 30), '', geral, res].concat(pct, r, ['Sim']), mapa: mapa, assunto: 'Roda da Vida: ' + nome, aviso: nome + ' respondeu a Roda da Vida. O mapa está na planilha, aba Roda da Vida.' };
 }
 
 function f_atq_(p) {
@@ -115,8 +115,8 @@ function f_atq_(p) {
   return {
     valores: [nome, fone, '', parou ? 'PAROU, PEDIU CONTATO' : ok ? 'Completo' : 'Incompleto'].concat(pct, r, ['Sim']),
     mapa: parou ? '' : f_mapa_('pensamentos-automaticos/', r, nome), crise: parou, sempre: parou,
-    assunto: parou ? 'URGENTE: ' + (nome || 'uma pessoa') + ' parou o questionário e pediu contato' : 'Pensamentos automáticos: ' + (nome || 'sem nome'),
-    aviso: parou ? 'A pessoa tocou em "Não estou bem, quero parar" e pediu para avisar você. Ela viu os telefones de emergência.\n\nNome: ' + (nome || 'não informado') + '\nWhatsApp: ' + fone : (nome || 'Alguém') + ' respondeu o questionário. O resultado está na planilha, aba Pensamentos.'
+    assunto: parou ? 'URGENTE: ' + nome + ' parou o questionário e pediu contato' : 'Pensamentos automáticos: ' + nome,
+    aviso: parou ? 'A pessoa tocou em "Não estou bem, quero parar" e pediu para avisar você. Ela viu os telefones de emergência.\n\nNome: ' + nome + '\nWhatsApp: ' + fone : nome + ' respondeu o questionário. O resultado está na planilha, aba Pensamentos.'
   };
 }
 

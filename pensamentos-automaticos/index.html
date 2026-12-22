@@ -31,8 +31,8 @@
 <div class="pane">
 <form id="f" novalidate>
 <div id="abre"><h2 tabindex="-1">Antes de começar</h2>
-<div class="bl"><label class="q" for="nome">Seu nome</label><small>Opcional.</small><input class="tx" id="nome" maxlength="80" autocomplete="name"></div>
-<div class="bl"><label class="q" for="fone">Telefone para contato <span class="req">(obrigatório)</span></label><small>O contato será feito via WhatsApp.</small><input class="tx" id="fone" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" placeholder="(11) 90000-0000"></div>
+<div class="bl"><label class="q" for="nome">Seu nome <span class="req">(obrigatório)</span></label><input class="tx" id="nome" maxlength="80" autocomplete="name"></div>
+<div class="bl"><label class="q" for="fone">Telefone para contato</label><small>Opcional. O contato será feito via WhatsApp.</small><input class="tx" id="fone" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" placeholder="(11) 90000-0000"></div>
 <p class="q">Leia as orientações</p>
 <ul class="lista"><li>Responda com base nos últimos dias ou semanas.</li><li><b>Não há respostas certas ou erradas.</b> O objetivo é identificar pensamentos que surgem de forma espontânea.</li><li>Não tente analisar ou corrigir os pensamentos agora.</li><li>Toque uma vez na resposta, e a próxima frase aparece sozinha.</li></ul>
 <div class="nota"><p>Esta é uma ferramenta exploratória, para ser usada em terapia. <b>Não tem finalidade de diagnóstico psicológico ou psiquiátrico</b> de nenhum tipo.</p><p>As técnicas e escalas usadas aqui se baseiam em instrumentos reconhecidos da Terapia Cognitivo-Comportamental (Beck, Burns, Hollon e Kendall) e da Terapia de Aceitação e Compromisso (Hayes).</p></div>
@@ -90,7 +90,8 @@ f.addEventListener('input', () => { E.nome = $('nome').value.trim(); E.fone = $(
 f.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') e.preventDefault(); });
 f.addEventListener('submit', e => {
   e.preventDefault(); if (E.i >= 0) return;
-  if (!foneOk(E.fone)) return erro('Confira o telefone: use DDD e número, por exemplo (11) 90000-0000.', 'fone');
+  if (!E.nome) return erro('Escreva seu nome para continuar.', 'nome');
+  if (E.fone && !foneOk(E.fone)) return erro('Confira o telefone, com DDD, ou deixe em branco.', 'fone');
   if (!E.ok) return erro('Para continuar, marque a autorização.', 'aceite');
   E.i = 0; salvar(); show(1);
 });
@@ -101,9 +102,10 @@ const tela = html => { f.hidden = $('falta').hidden = true; $('app').classList.a
 const base = () => ({ id: E.ID, site: $('site').value, nome: E.nome, fone: E.fone, aceite: 'Sim' });
 $('para').addEventListener('click', () => {
   if (trava) return;
-  tela(`<h2 tabindex="-1">Tudo bem parar por aqui</h2><p>Suas respostas não foram enviadas. Você está em segurança agora?</p><div class="nota crise">${CRISE}</div><p>Se quiser, aviso o Maurizio que você parou e gostaria de falar com ele. Ele pode não ver na hora, então não espere por ele se precisar de ajuda agora.</p><div class="acoes"><button class="btn" id="avisa">Avisar o Maurizio</button><button class="btn sec" id="segue">Voltar às frases</button></div><p class="env" id="env" role="status"></p>`);
+  tela(`<h2 tabindex="-1">Tudo bem parar por aqui</h2><p>Suas respostas não foram enviadas. Você está em segurança agora?</p><div class="nota crise">${CRISE}</div><p>Se quiser, aviso o Maurizio que você parou e gostaria de falar com ele. Ele pode não ver na hora, então não espere por ele se precisar de ajuda agora.</p>${E.fone ? '' : '<label class="q" for="fone2">Seu WhatsApp, para ele falar com você</label><input class="tx" id="fone2" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" placeholder="(11) 90000-0000">'}<div class="acoes"><button class="btn" id="avisa">Avisar o Maurizio</button><button class="btn sec" id="segue">Voltar às frases</button></div><p class="env" id="env" role="status"></p>`);
   $('segue').addEventListener('click', () => show(1));
   $('avisa').addEventListener('click', async e => {
+    if ($('fone2')) { const t = $('fone2').value.trim(); if (!foneOk(t)) { $('env').className = 'env ruim'; $('env').textContent = 'Confira o WhatsApp, com DDD, por exemplo (11) 90000-0000.'; $('fone2').focus(); return; } E.fone = t; salvar(); }
     e.target.disabled = true; $('env').className = 'env'; $('env').textContent = 'Avisando…';
     try { await enviar('atq', { ...base(), id: E.ID + '-p', respostas: '', situacao: 'Parou' }); $('env').textContent = 'Pronto, o aviso foi enviado.'; }
     catch (x) { e.target.disabled = false; $('env').className = 'env ruim'; $('env').textContent = 'Não consegui avisar. Se puder, mande uma mensagem direto para ele.'; }

@@ -57,7 +57,7 @@ window.Roda = (() => {
   let lib = null;
   const carregar = () => lib || (lib = (async () => {
     if (!window.jspdf) await new Promise((ok, erro) => { const s = document.createElement('script'); s.src = base + 'vendor/jspdf.umd.min.js'; s.onload = ok; s.onerror = erro; document.head.append(s); });
-    const fontes = await Promise.all(['literata-600', 'montserrat-400', 'montserrat-600'].map(async f => {
+    const fontes = await Promise.all(['lora-600', 'montserrat-400', 'montserrat-600'].map(async f => {
       const r = await fetch(base + '../fonts/pdf/' + f + '.ttf'); if (!r.ok) throw new Error(f);
       return [f, btoa(String.fromCharCode(...new Uint8Array(await r.arrayBuffer())))];
     }));
@@ -67,7 +67,7 @@ window.Roda = (() => {
   const pdf = async ({ nome, data, resp }) => {
     const fontes = await carregar(), d = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true }), r = calcular(resp);
     fontes.forEach(([f, b]) => { d.addFileToVFS(f + '.ttf', b); d.addFont(f + '.ttf', f, 'normal'); });
-    const L = 'literata-600', N = 'montserrat-400', B = 'montserrat-600', TINTA = '#12263a', SUAVE = '#3f5468';
+    const L = 'lora-600', N = 'montserrat-400', B = 'montserrat-600', TINTA = '#12263a', SUAVE = '#3f5468';
     const t = (txt, x, y, f, tam, cor, o) => { d.setFont(f, 'normal').setFontSize(tam).setTextColor(cor); d.text(txt, x, y, o); };
     /* Letras que a fonte não tem (emoji, por exemplo) saem do nome para não virar rabisco. */
     const limpo = nome.replace(/[^\u0020-\u007e\u00a0-\u00ff\u2013\u2014\u2018-\u201d]/g, '').trim().slice(0, 60);

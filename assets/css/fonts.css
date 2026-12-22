@@ -1,5 +1,5 @@
 /* Fontes do site, hospedadas aqui mesmo (sem Google Fonts). Subconjunto latino, com os acentos do português.
-   Licença SIL Open Font License: Montserrat, Literata, Playfair Display e Oswald. */
+   Licença SIL Open Font License: Montserrat, Literata, Lora, Playfair Display e Oswald. */
 
 @font-face {
   font-family: "Montserrat";
@@ -191,4 +191,20 @@
   font-weight: 800;
   font-display: swap;
   src: url("../fonts/nunito-800.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/lora-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/lora-600.woff2") format("woff2");
 }
