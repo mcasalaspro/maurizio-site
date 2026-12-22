@@ -72,6 +72,7 @@ Todos os formulários gravam na mesma planilha (Feedback_Livro), uma aba para ca
 
 - O código fica em `apps-script/Formularios.gs`. A instalação está explicada no topo do arquivo.
 - O endereço da planilha fica em `formulariosEndpoint`, no `assets/js/config.js`. O formulário do livro guarda o mesmo endereço em `educando-alem-do-diagnostico/opiniao.html`.
+- Os avisos também podem chegar no Telegram. O token do bot fica só nas Propriedades do script, nunca neste repositório.
 - Os avisos por e-mail vão para a conta Google dona da planilha. Para usar outro endereço, preencha `F_EMAIL` no começo do código.
 - Se mudar o código depois, publique uma nova versão em **Implantar > Gerenciar implantações > lápis > Versão: Nova versão**. O endereço continua o mesmo.
 - `apps-script/Codigo.gs` é a versão antiga do formulário de contato e não é mais usado.

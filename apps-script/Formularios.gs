@@ -8,7 +8,10 @@
  *      function doGet(    vira   function doGetLivro(
  * 2. Crie um arquivo novo (+ > Script) chamado Formularios, cole este código e salve.
  * 3. Escolha a função configurarFormularios, clique em Executar e autorize.
- * 4. Implantar > Gerenciar implantações > lápis > Versão: Nova versão > Implantar.
+ * 4. Avisos no Telegram (opcional): em Configurações do projeto > Propriedades do script, crie TELEGRAM_TOKEN
+ *    com o token do bot, mande um "oi" para o bot e execute a função conectarTelegram.
+ *    Nunca escreva o token neste arquivo: o repositório do site é público.
+ * 5. Implantar > Gerenciar implantações > lápis > Versão: Nova versão > Implantar.
  */
 
 var F_SITE = 'https://www.mauriziocasalaspro.com.br/';
@@ -37,7 +40,11 @@ function doGet(e) {
 
 function doPost(e) {
   var p = (e && e.parameter) || {};
-  if (!p.form) return doPostLivro(e); // formulário do livro, sem mudança
+  if (!p.form) { // formulário do livro, sem mudança
+    var saida = doPostLivro(e);
+    try { f_avisarLivro_(p, saida); } catch (erro) { console.error('A resposta do livro foi gravada, mas o aviso falhou.'); }
+    return saida;
+  }
   var def = Object.prototype.hasOwnProperty.call(F_FORMS, p.form) ? F_FORMS[p.form] : null;
   if (!def) return f_json_({ ok: false });
   if (p.site) return f_json_({ ok: true, form: p.form }); // armadilha para robôs
@@ -58,6 +65,7 @@ function doPost(e) {
   } finally {
     trava.releaseLock();
   }
+  f_telegram_(r.assunto + '\n\n' + r.resumo);
   try {
     if (r.aviso && (r.sempre || F_AVISAR_QUESTIONARIOS)) MailApp.sendEmail({ to: F_EMAIL || Session.getEffectiveUser().getEmail(), subject: r.assunto, body: r.aviso, name: 'Formulários do site' });
   } catch (erro) {
@@ -82,6 +90,7 @@ function f_contato_(p) {
   var rot = F_FORMS.contato.colunas;
   return {
     valores: v, sempre: true, assunto: 'Novo contato pelo site: ' + nome,
+    resumo: f_linhas_([['WhatsApp', f_wa_(fone)], ['Procura', c('area')], ['Atendimento', c('tipo')], ['Conheceu por', c('origem')], ['Indicação de', c('indicacao')]]),
     aviso: v.map(function (x, i) { return rot[i + 1] + ': ' + x; }).join('\n') +
       '\n\nResponder no WhatsApp: https://wa.me/' + (dig.length <= 11 ? '55' + dig : dig)
   };
@@ -97,6 +106,8 @@ function f_terapia_(p) {
   var rot = F_FORMS.terapia.colunas;
   return {
     valores: v, crise: crise, sempre: true,
+    // Dados de saúde e o relato ficam só na planilha e no e-mail.
+    resumo: f_linhas_([['WhatsApp', f_wa_(fone)], ['Para', c('para')], ['Idade', c('idade', 40)], ['Temas', c('tema', 400)], ['Plano', c('plano')], ['Falar sobre pagamento', c('pagamento', 10)], ['Situação', c('situacao', 40)]]),
     assunto: (crise ? 'URGENTE, possível crise: ' : 'Interesse em terapia: ') + nome,
     aviso: (crise ? 'A pessoa escreveu algo que pode indicar crise. Ela viu os telefones de emergência e NÃO recebeu o link de agendamento.\n\n' : '') +
       v.slice(0, 13).map(function (x, i) { return rot[i + 1] + ': ' + x; }).join('\n') +
@@ -114,7 +125,9 @@ function f_roda_(p) {
   var geral = r.indexOf('') >= 0 ? '' : f_soma_(r);
   var res = geral === '' ? 'Incompleto' : geral <= 80 ? 'A – Baixa' : geral <= 240 ? 'B – Média' : 'C – Alta';
   var mapa = f_mapa_('roda-da-vida/', r, nome);
-  return { valores: [nome, f_limpar_(p.fone, 30), '', geral, res].concat(pct, r, ['Sim']), mapa: mapa, assunto: 'Roda da Vida: ' + nome, aviso: nome + ' respondeu a Roda da Vida. O mapa está na planilha, aba Roda da Vida.' };
+  return { valores: [nome, f_limpar_(p.fone, 30), '', geral, res].concat(pct, r, ['Sim']), mapa: mapa, assunto: 'Roda da Vida: ' + nome,
+    resumo: f_linhas_([['WhatsApp', f_wa_(f_limpar_(p.fone, 30))], ['Resultado', res + (geral === '' ? '' : ' (' + geral + ' de 320)')]].concat(F_AREAS.map(function (a, i) { return [a, pct[i] === '' ? '' : pct[i] + '%']; }))),
+    aviso: nome + ' respondeu a Roda da Vida. O mapa está na planilha, aba Roda da Vida.' };
 }
 
 function f_atq_(p) {
@@ -129,10 +142,66 @@ function f_atq_(p) {
   return {
     valores: [nome, fone, '', parou ? 'PAROU, PEDIU CONTATO' : ok ? 'Completo' : 'Incompleto'].concat(pct, r, ['Sim']),
     mapa: parou ? '' : f_mapa_('pensamentos-automaticos/', r, nome), crise: parou, sempre: parou,
+    // O resultado é dado de saúde: fica só na planilha.
+    resumo: f_linhas_([['WhatsApp', f_wa_(fone)], ['Situação', parou ? 'parou e pediu contato' : ok ? 'completo' : 'incompleto']]) + '\nO resultado está na planilha, aba Pensamentos.',
     assunto: parou ? 'URGENTE: ' + nome + ' parou o questionário e pediu contato' : 'Pensamentos automáticos: ' + nome,
     aviso: parou ? 'A pessoa tocou em "Não estou bem, quero parar" e pediu para avisar você. Ela viu os telefones de emergência.\n\nNome: ' + nome + '\nWhatsApp: ' + fone : nome + ' respondeu o questionário. O resultado está na planilha, aba Pensamentos.'
   };
 }
+
+/* ---------- Telegram ---------- */
+
+/** Rode uma vez, depois de guardar TELEGRAM_TOKEN e mandar um "oi" para o bot. Liga os avisos à sua conversa. */
+function conectarTelegram() {
+  var props = PropertiesService.getScriptProperties();
+  if (!props.getProperty('TELEGRAM_TOKEN')) throw new Error('Crie a propriedade TELEGRAM_TOKEN em Configurações do projeto > Propriedades do script.');
+  var r = f_bot_('getUpdates', {});
+  if (!r.ok) throw new Error('O Telegram recusou o token. Confira a propriedade TELEGRAM_TOKEN.');
+  var chats = {};
+  r.result.forEach(function (u) { if (u.message && u.message.chat.type === 'private') chats[u.message.chat.id] = u.message.chat; });
+  var ids = Object.keys(chats);
+  if (!ids.length) throw new Error('Mande um "oi" para o bot no Telegram e execute de novo.');
+  if (ids.length > 1) throw new Error('Mais de uma pessoa escreveu para o bot. Crie a propriedade TELEGRAM_CHAT com o seu número: ' + ids.map(function (i) { return i + ' = ' + chats[i].first_name; }).join('; '));
+  props.setProperty('TELEGRAM_CHAT', ids[0]);
+  if (!f_telegram_('Tudo certo! Os avisos dos formulários do site vão chegar aqui.')) throw new Error('A mensagem de teste não saiu.');
+  Logger.log('Telegram conectado à conversa de ' + chats[ids[0]].first_name + '.');
+}
+
+function f_bot_(metodo, dados) {
+  var url = 'https://api.telegram.org/bot' + String(PropertiesService.getScriptProperties().getProperty('TELEGRAM_TOKEN')).trim() + '/' + metodo;
+  try {
+    return JSON.parse(UrlFetchApp.fetch(url, { method: 'post', contentType: 'application/json', payload: JSON.stringify(dados), muteHttpExceptions: true }).getContentText());
+  } catch (erro) {
+    return { ok: false }; // sem detalhes no registro: a mensagem do erro traz o token
+  }
+}
+
+// Sem token ou conversa, não faz nada. Uma falha aqui nunca impede a gravação.
+function f_telegram_(texto) {
+  try {
+    var props = PropertiesService.getScriptProperties(), chat = props.getProperty('TELEGRAM_CHAT');
+    if (!chat || !props.getProperty('TELEGRAM_TOKEN')) return false;
+    var r = f_bot_('sendMessage', { chat_id: chat, text: texto.slice(0, 4000), link_preview_options: { is_disabled: true } });
+    if (!r.ok) console.error('O aviso no Telegram falhou.');
+    return r.ok;
+  } catch (erro) {
+    console.error('O aviso no Telegram falhou.');
+    return false;
+  }
+}
+
+function f_avisarLivro_(p, saida) {
+  if (p.site || !JSON.parse(saida.getContent()).ok) return;
+  var cache = CacheService.getScriptCache(), chave = 'tg_' + String(p.id || '').slice(0, 40);
+  if (p.id && cache.get(chave)) return; // reenvio da mesma resposta
+  var c = function (k) { return f_limpar_(p[k], 500); };
+  f_telegram_('Opinião sobre o livro: ' + (f_limpar_(p.nome, 120) || 'anônimo') + '\n\n' + f_linhas_([['Recomendaria', c('nota') === '' ? '' : c('nota') + ' de 10'], ['Quanto leu', c('lido')], ['Mais útil', c('melhor')], ['Incomodou', c('incomodo')], ['Dúvida', c('duvida')], ['Mudaria', c('critica')], ['O que ficou', c('ficou')]]));
+  if (p.id) cache.put(chave, '1', 21600);
+}
+
+function f_linhas_(pares) { return pares.filter(function (x) { return x[1]; }).map(function (x) { return x[0] + ': ' + x[1]; }).join('\n'); }
+
+function f_wa_(fone) { var d = fone.replace(/\D/g, ''); return d ? 'https://wa.me/' + (d.length <= 11 ? '55' + d : d) : ''; }
 
 /* ---------- Funções internas ---------- */
 
