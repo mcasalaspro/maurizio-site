@@ -67,10 +67,13 @@ textarea{min-height:112px;resize:vertical;display:block}
 .mel{position:absolute;left:-9999px}
 .nav{display:flex;gap:10px;align-items:center}
 .nav button{min-height:50px;padding:10px 26px;border-radius:10px;border:0;font-weight:600;cursor:pointer;background:var(--gold);color:#1a1206}.nav button:hover{background:#f0c566}
-.nav #volta,.nav #volta:hover{background:none;color:var(--ink);padding-inline:14px;text-decoration:underline;text-underline-offset:4px}
+.nav #volta,.nav #volta:hover,.nav #outra,.nav #outra:hover{background:none;color:var(--ink);padding-inline:14px;text-decoration:underline;text-underline-offset:4px}
+.nav #outra{padding-inline:0}
 .nav button:disabled{opacity:.55}
 #erro{color:var(--err);font-weight:600;margin:14px 0 0}
 @media(min-width:900px){.pane{padding:56px 48px}}
+@media(max-width:899px){.txt{padding-top:16px}.top{gap:14px;margin-bottom:10px}.top img{width:58px}h1{font-size:27px}.side p{font-size:15px;line-height:1.45;margin-bottom:7px}#app:not(.later) .art{height:140px}#app:not(.later) .art img:first-child{object-position:50% 50%!important}.later .art{height:190px}.pane{padding-top:18px}.bar{margin-bottom:10px}h2{font-size:28px;margin-bottom:14px}
+.art .mesa{left:auto;right:0;width:165%}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -78,14 +81,14 @@ textarea{min-height:112px;resize:vertical;display:block}
 <main id="app">
 <header class="side"><div class="txt">
 <div class="top"><img src="img/capa.webp" alt="Capa do livro Educando Além do Diagnóstico"><h1>O que você achou do livro?</h1></div>
-<div class="intro"><p>Você foi uma das primeiras pessoas a receber <b>Educando Além do Diagnóstico</b>. Sua leitura, completa ou não, me ajuda a melhorar o livro.</p>
-<p>Leva uns 4 minutos. Pode ser bem sincero: dúvidas e críticas são o que mais me ajuda.</p><p><b>Maurizio</b></p></div></div>
+<div class="intro"><p>Você foi uma das primeiras pessoas a receber <b>Educando Além do Diagnóstico</b>. Mesmo que tenha lido só um pedaço, sua opinião me ajuda a melhorar o livro.</p>
+<p>Leva uns 4 minutos. Pode ser bem sincero: dúvidas e críticas são o que mais me ajuda. <b>Maurizio</b></p></div></div>
 <div class="art">
 <img src="img/arte/ordem-material.webp" style="object-position:50% 72%" alt="Menino guardando os brinquedos num cesto, no quarto arrumado.">
 <img src="img/arte/ordem-temporal.webp" style="object-position:40% 58%" alt="Menino na cama olhando o relógio, com a roupa e a mochila separadas.">
 <img src="img/arte/ordem-afetiva.webp" style="object-position:50% 58%" alt="Mãe agachada à altura do filho, os dois se olhando e sorrindo.">
 <img src="img/arte/ordem-espiritual.webp" style="object-position:40% 72%" alt="Pai e filho de mãos dadas, caminhando em direção à luz.">
-<img src="img/arte/familia-mesa.webp" style="object-position:60% 62%" alt="Pai, mãe e filho jantando juntos à mesa, conversando e sorrindo.">
+<img class="mesa" src="img/arte/familia-mesa.webp" style="object-position:60% 72%" alt="Pai, mãe e filho jantando juntos à mesa, conversando e sorrindo.">
 </div></header>
 <div class="pane">
 <form id="f" novalidate>
@@ -98,15 +101,16 @@ textarea{min-height:112px;resize:vertical;display:block}
 </section>
 <section hidden><h2 tabindex="-1">Sua avaliação</h2>
 <fieldset data-s="clareza" data-e="Difícil|Muito fácil"><legend>O texto é fácil de ler e entender?</legend></fieldset>
-<fieldset data-s="dicas" data-e="Quase nada|Com certeza" data-n="1"><legend>As dicas práticas cabem na rotina de uma família de verdade?</legend></fieldset>
-<fieldset data-s="casos" data-e="Pouco|Muito" data-n="1"><legend>Os casos da Ordem Espiritual fizeram você pensar?</legend></fieldset>
+<fieldset id="qdicas" data-s="dicas" data-e="Quase nada|Com certeza" data-n="1"><legend>As dicas práticas cabem na rotina de uma família de verdade?</legend></fieldset>
+<fieldset id="qcasos" data-s="casos" data-e="Pouco|Muito" data-n="1"><legend>Os casos da Ordem Espiritual fizeram você pensar?</legend></fieldset>
 <fieldset data-r="tea" data-o="Ajudaram a entender melhor|Foram superficiais|Ficaram confusos|Não li essas partes"><legend>E os trechos sobre TEA, TDAH e AHSD?</legend></fieldset>
 <fieldset data-r="tamanho" data-o="Curto demais|Na medida|Longo demais|Não sei dizer"><legend>O tamanho do livro é…</legend></fieldset>
 </section>
 <section hidden><h2 tabindex="-1">Dúvidas e críticas</h2>
 <fieldset data-c="incomodo" data-o="Repetitivo|Muitas notas de rodapé|Técnico demais|Simples demais|Faltaram exemplos|Difícil de aplicar|Tom de cobrança aos pais|Filosófico ou religioso demais|Erros de texto|Discordei de algo|Nada me incomodou"><legend>Algo incomodou na leitura?</legend><small>Marque todas que quiser.</small></fieldset>
+<div class="bl" id="qonde" hidden><label class="q" for="onde" id="londe">Do que você discordou?</label><small>Capítulo, dica ou página, se lembrar.</small><textarea id="onde" maxlength="900" style="min-height:84px"></textarea></div>
 <div class="bl"><label class="q" for="duvida">Que dúvida ficou?</label><small>Um trecho confuso, ou uma pergunta que o livro não respondeu.</small><textarea id="duvida" maxlength="4000"></textarea></div>
-<div class="bl"><label class="q" for="critica">Se você fosse o editor, o que cortaria, mudaria ou acrescentaria?</label><small>Se lembrar do capítulo ou da dica, melhor ainda.</small><textarea id="critica" maxlength="4000"></textarea></div>
+<div class="bl"><label class="q" for="critica">Se você fosse o editor, o que cortaria, mudaria ou acrescentaria?</label><small>Se lembrar do capítulo ou da dica, melhor ainda.</small><textarea id="critica" maxlength="3000"></textarea></div>
 </section>
 <section hidden><h2 tabindex="-1">Para fechar</h2>
 <fieldset data-r="melhor" data-o="Abertura e introdução|Ordem Material|Ordem Temporal|Ordem Afetiva|Ordem Espiritual (casos)|Nenhuma em especial"><legend>Qual parte foi mais útil para você?</legend></fieldset>
@@ -119,13 +123,13 @@ textarea{min-height:112px;resize:vertical;display:block}
 <div class="nav"><button id="vai">Continuar</button><button type="button" id="volta" hidden>Voltar</button></div>
 <p id="erro" role="alert" hidden></p>
 </form>
-<div id="fim" hidden><h2 tabindex="-1">Obrigado pela sua leitura!</h2><p>Sua resposta foi enviada. Vou ler cada comentário com atenção.</p><p>Se lembrar de mais alguma coisa, me mande uma mensagem.</p><p><b>Maurizio</b></p></div>
+<div id="fim" hidden><h2 tabindex="-1">Obrigado pela sua leitura!</h2><p>Sua resposta foi enviada. Vou ler cada comentário com atenção.</p><p>Se lembrar de mais alguma coisa, me mande uma mensagem.</p><p><b>Maurizio</b></p><div class="nav"><button type="button" id="outra">Enviar outra resposta</button></div></div>
 </div></main>
 <script>{
 /* Endereço do App da Web (Apps Script da planilha Feedback_Livro), terminando em /exec. */
 const ENDPOINT='https://script.google.com/macros/s/AKfycbyy9p3yn6ekAeg92Nm95y0d3eBpXPBjUih1VRSMOR-nPTTLJA-A-pB2Rm_byEUD5qKIaQ/exec';
 const $=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)];
-const KEY='feedback-livro-v1',TX=['duvida','critica','ficou','nome'];
+const KEY='feedback-livro-v1',FEITO='feedback-livro-enviado',TX=['duvida','critica','ficou','nome','onde'];
 /* O mesmo código acompanha novas tentativas, para a planilha não gravar a resposta duas vezes. */
 let ID=Date.now().toString(36)+Math.random().toString(36).slice(2,10);
 const opt=(t,n,v,i)=>`<label><input type="${t}" name="${n}" id="${n}-${i}" value="${v}"><span>${v}</span></label>`;
@@ -134,17 +138,22 @@ all('[data-s]').forEach(f=>{const n=f.dataset.s,z=n==='nota',v=z?[0,1,2,3,4,5,6,
 f.insertAdjacentHTML('beforeend',`<div class="sc ${z?'n':''}">${v.map(x=>opt('radio',n,x,x)).join('')}</div><div class="ends"><span>${e[0]}</span><span>${e[1]}</span></div>`+(f.dataset.n?`<div class="op nl">${opt('radio',n,'Não li',9)}</div>`:''))});
 const f=$('f'),secs=all('section',f),arts=all('.art img'),pic=n=>arts.forEach((g,i)=>{g.classList.toggle('on',i===n);g.setAttribute('aria-hidden',i!==n)});let step=0,busy=false;
 const val=n=>all(`input[name=${n}]:checked`).filter(e=>!e.closest('fieldset').hidden).map(e=>e.value).join('; ');
-const data=()=>{const d={id:ID,site:$('site').value};all('[data-r],[data-c],[data-s]').forEach(x=>{const n=x.dataset.r||x.dataset.c||x.dataset.s;d[n]=val(n)});TX.forEach(i=>d[i]=$(i).value.trim());d.citar=$('citar').checked&&d.nome?'Sim':'Não';return d};
+const data=()=>{const d={id:ID,site:$('site').value};all('[data-r],[data-c],[data-s]').forEach(x=>{const n=x.dataset.r||x.dataset.c||x.dataset.s;d[n]=val(n)});TX.forEach(i=>d[i]=$(i).value.trim());
+/* "Onde" vai junto na coluna de críticas, para não exigir coluna nova na planilha. */
+if(d.onde&&!$('qonde').hidden)d.critica=`[${$('londe').textContent} ${d.onde}]`+(d.critica?' '+d.critica:'');delete d.onde;d.citar=$('citar').checked&&d.nome?'Sim':'Não';return d};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({id:ID,step,on:all('input:checked',f).map(e=>e.id),tx:TX.map(i=>$(i).value)}))}catch(e){}};
-const cond=()=>{const l=val('lido');$('qpartes').hidden=!l||l==='Li tudo';$('qparou').hidden=!l||l==='Li tudo'};
+const cond=()=>{const l=val('lido');$('qpartes').hidden=!l||l==='Li tudo';$('qparou').hidden=!l||l==='Li tudo';
+/* Quem marcou as partes lidas só avalia o que leu. Sem nada marcado, tudo aparece. */
+const p=val('partes');$('qcasos').hidden=!!p&&!p.includes('Espiritual');$('qdicas').hidden=!!p&&!/Material|Temporal|Afetiva/.test(p);
+const k=val('incomodo'),d=k.includes('Discordei'),x=k.includes('Erros');$('qonde').hidden=!d&&!x;$('londe').textContent=d&&x?'Do que você discordou, e onde viu erros?':d?'Do que você discordou?':'Onde você viu erros?'};
 const show=foco=>{secs.forEach((s,i)=>s.hidden=i!==step);pic(step);all('.bar i').forEach((b,i)=>b.classList.toggle('on',i<=step));
 $('app').classList.toggle('later',step>0);$('passo').textContent=`Passo ${step+1} de 4`;$('volta').hidden=!step;$('vai').textContent=step<3?'Continuar':'Enviar';$('erro').hidden=true;
 if(foco){scrollTo(0,0);secs[step].querySelector('h2').focus({preventScroll:true})}};
 const erro=t=>{$('erro').textContent=t;$('erro').hidden=false};
-const fim=()=>{try{localStorage.removeItem(KEY)}catch(e){}f.hidden=true;$('fim').hidden=false;pic(4);scrollTo(0,0);$('fim').querySelector('h2').focus({preventScroll:true})};
+const fim=()=>{try{localStorage.removeItem(KEY);localStorage.setItem(FEITO,'1')}catch(e){}$('app').classList.add('later');f.hidden=true;$('fim').hidden=false;pic(4);scrollTo(0,0);$('fim').querySelector('h2').focus({preventScroll:true})};
 f.addEventListener('input',e=>{const t=e.target;
 if(t.name==='incomodo'&&t.checked){const nada=t.value==='Nada me incomodou';all('input[name=incomodo]').forEach(x=>{if(x!==t&&(nada||x.value==='Nada me incomodou'))x.checked=false})}
-if(t.name==='lido')cond();$('erro').hidden=true;save()});
+cond();$('erro').hidden=true;save()});
 $('volta').addEventListener('click',()=>{if(!busy){step--;show(1);save()}});
 f.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;
 if(step===0&&!val('lido'))return erro('Marque quanto você leu para continuar.');
@@ -153,9 +162,12 @@ busy=true;$('vai').disabled=true;$('vai').textContent='Enviando…';
 try{const r=await(await fetch(ENDPOINT,{method:'POST',body:new URLSearchParams(data())})).json();if(!r.ok)throw 0;fim()}
 catch(x){$('vai').textContent='Enviar';erro('Não consegui enviar. Confira a internet e toque em Enviar de novo; suas respostas continuam aqui.')}
 busy=false;$('vai').disabled=false});
+$('outra').addEventListener('click',()=>{try{localStorage.removeItem(FEITO)}catch(e){}location.reload()});
 f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')e.preventDefault()});
 let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(s&&s.on){ID=s.id||ID;s.on.forEach(i=>{if($(i))$(i).checked=true});TX.forEach((i,k)=>$(i).value=(s.tx||[])[k]||'');step=Math.min(3,Math.max(0,s.step|0))}cond();show();
+/* Quem já enviou e volta à página vê o agradecimento, não um formulário vazio. */
+let feito=null;try{feito=localStorage.getItem(FEITO)}catch(e){}if(feito)fim();
 }</script>
 </body>
 </html>
