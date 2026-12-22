@@ -155,8 +155,10 @@ function f_atq_(p) {
 function conectarTelegram() {
   var props = PropertiesService.getScriptProperties();
   if (!props.getProperty('TELEGRAM_TOKEN')) throw new Error('Crie a propriedade TELEGRAM_TOKEN em Configurações do projeto > Propriedades do script.');
+  // Só o formato é conferido e mostrado, nunca o token.
+  if (!/^\d+:[\w-]{30,}$/.test(props.getProperty('TELEGRAM_TOKEN').trim())) throw new Error('O valor de TELEGRAM_TOKEN não tem o formato de um token (números, dois-pontos e letras, sem aspas nem espaços).');
   var r = f_bot_('getUpdates', {});
-  if (!r.ok) throw new Error('O Telegram recusou o token. Confira a propriedade TELEGRAM_TOKEN.');
+  if (!r.ok) throw new Error(r.permissao ? 'Falta a permissão do Google para se conectar a um serviço externo. Execute de novo e marque essa permissão.' : r.error_code ? 'O Telegram recusou o token (erro ' + r.error_code + '). Cole de novo o token mais recente do @BotFather.' : 'Não consegui falar com o Telegram. Tente de novo.');
   var chats = {};
   r.result.forEach(function (u) { if (u.message && u.message.chat.type === 'private') chats[u.message.chat.id] = u.message.chat; });
   var ids = Object.keys(chats);
@@ -172,7 +174,7 @@ function f_bot_(metodo, dados) {
   try {
     return JSON.parse(UrlFetchApp.fetch(url, { method: 'post', contentType: 'application/json', payload: JSON.stringify(dados), muteHttpExceptions: true }).getContentText());
   } catch (erro) {
-    return { ok: false }; // sem detalhes no registro: a mensagem do erro traz o token
+    return { ok: false, permissao: /permiss|authoriz|autoriz/i.test(String(erro)) }; // sem detalhes no registro: a mensagem do erro traz o token
   }
 }
 
