@@ -68,29 +68,13 @@ Dê dois cliques em `index.html`. O site abre no navegador e os links levam às 
 
 ## 3. Ligar o formulário à planilha do Google
 
-1. Crie uma planilha nova em https://sheets.new e dê um nome, por exemplo "Contatos do site".
-2. No menu da planilha, abra **Extensões > Apps Script**.
-3. Apague o que estiver no editor, cole todo o conteúdo de `apps-script/Codigo.gs` e clique em **Salvar** (ícone de disquete).
-4. Na barra de cima, escolha a função **configurar** e clique em **Executar**. O Google pede autorização:
-   - clique em **Revisar permissões** e escolha a sua conta;
-   - se aparecer "O Google não verificou este app", clique em **Avançado** e depois em **Acessar (nome do projeto)**. O aviso aparece porque o script é seu e não passou pela verificação do Google;
-   - clique em **Permitir**.
-   
-   A planilha ganha a aba "Contatos" com o cabeçalho.
-5. Clique em **Implantar > Nova implantação**. Na engrenagem, escolha **App da Web** e preencha:
-   - **Executar como:** Eu
-   - **Quem pode acessar:** Qualquer pessoa
-6. Clique em **Implantar** e copie o **URL do app da Web** (termina em `/exec`).
-7. Abra `assets/js/config.js` e cole o endereço entre as aspas de `formEndpoint`.
-8. Teste: abra o endereço `/exec` no navegador (deve aparecer "Formulário do site ativo.") e depois envie um contato de teste pelo site. A linha aparece na planilha e o e-mail chega em seguida.
+Todos os formulários gravam na mesma planilha (Feedback_Livro), uma aba para cada um: Respostas (livro), Contatos (página inicial), Terapia, Roda da Vida e Pensamentos.
 
-**Bom saber**
-
-- O e-mail de aviso vai para a conta Google dona da planilha. Para usar outro endereço, preencha `EMAIL_AVISO` no começo do código.
-- O e-mail traz um botão **Responder no WhatsApp** com o número da pessoa.
-- Proteções incluídas: campo invisível contra robôs, tempo mínimo de preenchimento, bloqueio de envio repetido do mesmo telefone por 10 minutos e proteção contra fórmulas na planilha. A autorização de uso dos dados fica registrada em cada linha.
+- O código fica em `apps-script/Formularios.gs`. A instalação está explicada no topo do arquivo.
+- O endereço da planilha fica em `formulariosEndpoint`, no `assets/js/config.js`. O formulário do livro guarda o mesmo endereço em `educando-alem-do-diagnostico/opiniao.html`.
+- Os avisos por e-mail vão para a conta Google dona da planilha. Para usar outro endereço, preencha `F_EMAIL` no começo do código.
 - Se mudar o código depois, publique uma nova versão em **Implantar > Gerenciar implantações > lápis > Versão: Nova versão**. O endereço continua o mesmo.
-- **Opcional (LGPD):** para apagar sozinho os contatos com mais de 24 meses, crie um acionador em **Acionadores** (ícone de relógio) para a função `apagarContatosAntigos`, baseado no tempo, mensal.
+- `apps-script/Codigo.gs` é a versão antiga do formulário de contato e não é mais usado.
 
 ## 4. Publicar no GitHub (Windows)
 

@@ -1,5 +1,5 @@
 /**
- * Formulários de terapia, Roda da Vida e pensamentos automáticos.
+ * Formulários de contato (página inicial), terapia, Roda da Vida e pensamentos automáticos.
  * Tudo cai na MESMA planilha do formulário do livro, com uma aba para cada um.
  *
  * COMO INSTALAR (na planilha Feedback_Livro, em Extensões > Apps Script):
@@ -24,6 +24,7 @@ var F_CATEGORIAS = [['C', 'Catastrofização', 10], ['D', 'Desesperança', 19], 
 
 // Uma aba por formulário. A última coluna (Código) evita gravar a mesma resposta duas vezes.
 var F_FORMS = {
+  contato: { aba: 'Contatos', colunas: ['Data', 'Nome', 'WhatsApp', 'O que procura', 'Tipo de atendimento', 'Como conheceu', 'Quem indicou', 'Autorizou o uso dos dados', 'Código'], largas: [], montar: f_contato_ },
   terapia: { aba: 'Terapia', colunas: ['Data', 'Situação', 'Nome', 'WhatsApp', 'Atendimento para', 'Idade do filho', 'Temas', 'O que trouxe e o que quer mudar', 'Tratamento psiquiátrico ou neurológico', 'Plano de interesse', 'Falar sobre pagamento', 'Aceitou os combinados', 'Aceitou a gravação', 'Autorizou o uso dos dados', 'Observações', 'Código'], largas: [8], montar: f_terapia_ },
   roda: { aba: 'Roda da Vida', colunas: ['Data', 'Nome', 'WhatsApp', 'Mapa', 'Pontos (até 320)', 'Resultado'].concat(F_AREAS.map(function (a) { return a + ' %'; }), F_AFIRMACOES, ['Autorizou o uso dos dados', 'Código']), largas: [], link: 4, montar: f_roda_ },
   atq: { aba: 'Pensamentos', colunas: ['Data', 'Nome', 'WhatsApp', 'Mapa', 'Situação'].concat(F_CATEGORIAS.map(function (c) { return c[1] + ' %'; }), F_FRASES.map(function (x) { return x[0]; }), ['Autorizou o uso dos dados', 'Código']), largas: [], link: 4, montar: f_atq_ }
@@ -65,13 +66,26 @@ function doPost(e) {
   return f_json_({ ok: true, form: p.form });
 }
 
-/** Rode uma vez pelo editor: cria as três abas e pede as autorizações. */
+/** Rode uma vez pelo editor: cria as abas e pede as autorizações. */
 function configurarFormularios() {
   Object.keys(F_FORMS).forEach(function (k) { var d = F_FORMS[k]; f_aba_(d).getRange(1, 1, 1, d.colunas.length).setValues([d.colunas]); });
   Logger.log('Tudo pronto. Abas criadas. E-mails de aviso disponíveis hoje: ' + MailApp.getRemainingDailyQuota());
 }
 
 /* ---------- Cada formulário ---------- */
+
+function f_contato_(p) {
+  var c = function (k, m) { return f_limpar_(p[k], m || 120); };
+  var nome = c('nome'), fone = c('telefone', 30), dig = fone.replace(/\D/g, '');
+  if (dig.length < 10 || dig.length > 15 || !c('area') || !c('origem')) return null;
+  var v = [nome, fone, c('area'), c('tipo') || 'não informado', c('origem'), c('indicacao') || 'não informado', 'Sim'];
+  var rot = F_FORMS.contato.colunas;
+  return {
+    valores: v, sempre: true, assunto: 'Novo contato pelo site: ' + nome,
+    aviso: v.map(function (x, i) { return rot[i + 1] + ': ' + x; }).join('\n') +
+      '\n\nResponder no WhatsApp: https://wa.me/' + (dig.length <= 11 ? '55' + dig : dig)
+  };
+}
 
 function f_terapia_(p) {
   var c = function (k, m) { return f_limpar_(p[k], m || 200); };

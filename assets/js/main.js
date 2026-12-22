@@ -64,7 +64,8 @@
   var form = document.getElementById("form-contato");
   if (!form) return;
 
-  var abertoEm = Date.now();
+  /* O mesmo código acompanha novas tentativas, para a planilha não gravar o contato duas vezes. */
+  var idEnvio = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
   var area = form.querySelector("[name=area]");
   var grupoTipo = document.getElementById("grupo-tipo");
   var radios = grupoTipo.querySelectorAll("input[type=radio]");
@@ -101,22 +102,24 @@
     caixaErro.hidden = true;
     if (!form.reportValidity()) return;
 
-    if (!config.formEndpoint) {
-      mostrarErro("O formulário ainda não está ligado à planilha. Siga o passo 3 do README e cole o endereço em assets/js/config.js.");
+    var digitos = form.querySelector("[name=telefone]").value.replace(/\D/g, "");
+    if (digitos.length < 10 || digitos.length > 15) {
+      mostrarErro("Confira o telefone: use DDD e número, por exemplo (11) 90000-0000.");
       return;
     }
 
     var dados = new URLSearchParams(new FormData(form));
-    dados.set("t", String(Date.now() - abertoEm));
-    dados.set("pagina", window.location.href.split("#")[0]);
+    dados.set("form", "contato");
+    dados.set("id", idEnvio);
+    dados.set("aceite", "Sim"); /* a caixa de autorização é obrigatória */
 
     botao.disabled = true;
     botao.textContent = "Enviando…";
 
-    fetch(config.formEndpoint, { method: "POST", body: dados })
+    fetch(config.formulariosEndpoint, { method: "POST", body: dados })
       .then(function (resposta) { return resposta.json(); })
       .then(function (resultado) {
-        if (resultado && resultado.ok) {
+        if (resultado && resultado.ok && resultado.form === "contato") {
           form.hidden = true;
           sucesso.hidden = false;
           sucesso.focus();
